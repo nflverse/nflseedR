@@ -53,7 +53,10 @@ the variable \code{exit} which indicates the week number of the teams final
 game (Super Bowl Winner is one week higher).
 }
 \description{
-Compute NFL Draft Order using Game Results and Divisional Rankings
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{compute_draft_order()} was deprecated in nflseedR 2.1.0. Please use
+\code{\link[=nfl_standings]{nfl_standings()}} instead.
 }
 \examples{
 \donttest{
@@ -63,7 +66,7 @@ library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
 games <-
-  nflseedR::load_sharpe_games() |>
+  nflreadr::load_schedules() |>
   dplyr::filter(season \%in\% 2018:2019) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result)
 

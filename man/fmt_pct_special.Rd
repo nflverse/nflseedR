@@ -28,8 +28,10 @@ than machine precision.
 }
 }
 \examples{
+\dontshow{if (rlang::is_installed("scales")) withAutoprint(\{ # examplesIf}
 x <- c(0, 0.004, 0.009, 0.011, 0.9, 0.98, 0.994,
        .995, .9989, .999, .9991, .99999999)
 fmt <- fmt_pct_special(x)
 data.frame(x = x, fmt = fmt)
+\dontshow{\}) # examplesIf}
 }

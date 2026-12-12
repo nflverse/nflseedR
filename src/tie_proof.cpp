@@ -5,6 +5,7 @@
 #include <bit>
 #include <limits>
 #include <optional>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -1117,15 +1118,19 @@ TieProof::Differences TieProof::lowest_differences(const StepRanges& r,
   const bool strength = r.step == Step::kSov || r.step == Step::kSos;
   // A record step with nothing to condition on: the ranges say it all
   if (!strength && earlier.size == 0) return {};
-  std::array<OpenGames, kMaxEnumeratedGames> games{};
+  std::array<OpenGames, kMaxEnumeratedGames> buffer{};
   size_t n_games = 0;
   for (const OpenGames& g : open_pairs_) {
     if (has(pair, g.first) || has(pair, g.second)) {
-      for (int32_t i = 0; i < g.count; ++i) {
-        games[n_games++] = {.first = g.first, .second = g.second, .count = 1};
+      for (int32_t i = 0; i < g.count && n_games < buffer.size(); ++i) {
+        buffer[n_games++] = {.first = g.first, .second = g.second, .count = 1};
       }
     }
   }
+  // A view of the games filled in: GCC can't see that the recursion below
+  // stops at n_games <= kMaxEnumeratedGames and warns (-Warray-bounds) when
+  // it indexes the array itself
+  const std::span<const OpenGames> games = std::span(buffer).first(n_games);
   OwnResults own{.half_wins = half_wins_low_,
                  .half_wins_a = known_half_wins_[a],
                  .half_wins_b = known_half_wins_[b],
@@ -1184,7 +1189,7 @@ TieProof::Differences TieProof::lowest_differences(const StepRanges& r,
   bool reached = false;
   const auto visit = [&](const auto& self, size_t i) -> void {
     if (!all_reachable()) return;
-    if (i == n_games) {
+    if (i == games.size()) {
       if (!equal_before(earlier, r.group, a, b, own)) return;
       if (!within_bounds(a, own.half_wins_a) ||
           !within_bounds(b, own.half_wins_b)) {

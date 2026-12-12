@@ -16,7 +16,7 @@
 #' @section Output of below examples:
 #' \if{html}{\figure{standings_tbl1.png}{options: style="width: 75\%;"}}
 #' \if{html}{\figure{standings_tbl2.png}{options: style="width: 75\%;"}}
-#' @examples
+#' @examplesIf rlang::is_installed(c("gt (>= 0.9.0)", "scales (>= 1.2.0)", "nflplotR (>= 1.2.0)"))
 #' \donttest{
 #' # Calculate standings
 #' s <- nflreadr::load_schedules(2024) |>
@@ -121,7 +121,9 @@ nfl_standings_prettify <- function(
     gt::cols_align("right", columns = gt::any_of("exit")) |>
     gt::tab_style(
       style = gt::cell_borders(sides = "right", style = "dashed"),
-      locations = gt::cells_body(columns = gt::any_of(c("team", "games", "ties", "pd", "sos", "exit")))
+      locations = gt::cells_body(
+        columns = gt::any_of(c("team", "games", "ties", "pd", "sos", "exit"))
+      )
     ) |>
     gt::data_color(
       columns = "pd",

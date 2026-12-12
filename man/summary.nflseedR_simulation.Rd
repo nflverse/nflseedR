@@ -11,6 +11,10 @@
 
 \item{...}{additional arguments passed on to the methods (currently not used).}
 }
+\value{
+A gt table (an object of class \code{gt_tbl}) summarizing the
+simulation.
+}
 \description{
 Uses the R package gt to create a pretty html table of the
 nflseedR simulation summary data frame.
@@ -21,22 +25,24 @@ nflseedR simulation summary data frame.
 }
 
 \examples{
+\dontshow{if (rlang::is_installed(c("gt (>= 0.9.0)", "scales (>= 1.2.0)", "nflplotR (>= 1.2.0)"))) withAutoprint(\{ # examplesIf}
 \donttest{
 library(nflseedR)
 # set seed for recreation,
 # internal parallelization requires a L'Ecuyer-CMRG random number generator
 set.seed(19980310, kind = "L'Ecuyer-CMRG")
 
-# Simulate the season 20 times in 1 round
-sim <- nflseedR::simulate_nfl(
-  nfl_season = 2021,
-  fresh_season = TRUE,
-  simulations = 20
+# Simulate the example season 20 times in 2 chunks
+sim <- nflseedR::nfl_simulations(
+  games = nflseedR::sims_games_example,
+  simulations = 20,
+  chunks = 2
 )
 
 # Create Summary Tables
 tbl <- summary(sim)
 
-# The output of tbl is given in the above image.
+# A table like tbl is shown in the above image.
 }
+\dontshow{\}) # examplesIf}
 }

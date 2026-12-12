@@ -15,7 +15,7 @@ simulate_nfl(
   tiebreaker_depth = 3,
   test_week = NULL,
   simulations = 1000,
-  sims_per_round = max(ceiling(simulations/future::availableCores() * 2), 100),
+  sims_per_round = max(ceiling(simulations/4), 100),
   .debug = FALSE,
   print_summary = FALSE,
   sim_include = c("DRAFT", "REG", "POST")
@@ -60,10 +60,8 @@ from your process games call.}
 
 \item{sims_per_round}{The number of \code{simulations} can be split into
 multiple rounds and be processed parallel. This parameter controls the number
-of simulations per round. The default value determines the number of
-locally available cores and calculates the number of simulations per round
-to be equal to half of the available cores (various benchmarks showed this
-results in optimal performance).}
+of simulations per round. The default splits the simulations into 4
+rounds of at least 100 simulations each.}
 
 \item{.debug}{Either \code{TRUE} or \code{FALSE}. Controls whether additional
 messages are printed to the console showing what the tie-breaking algorithms
@@ -87,6 +85,11 @@ summary statistics across all simulated seasons, and the simulation parameters. 
 please see \href{https://nflseedr.com/articles/articles/nflsim.html#simulation-output}{the package website}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{simulate_nfl()} was deprecated in nflseedR 2.1.0. Please use
+\code{\link[=nfl_simulations]{nfl_simulations()}} instead.
+
 This function simulates a given NFL season multiple times using custom functions
 to estimate and simulate game results and computes the outcome of the given
 season including playoffs and draft order.

@@ -18,10 +18,8 @@
 #' @param simulations Equals the number of times the given NFL season shall be simulated
 #' @param sims_per_round The number of \code{simulations} can be split into
 #'   multiple rounds and be processed parallel. This parameter controls the number
-#'   of simulations per round. The default value determines the number of
-#'   locally available cores and calculates the number of simulations per round
-#'   to be equal to half of the available cores (various benchmarks showed this
-#'   results in optimal performance).
+#'   of simulations per round. The default splits the simulations into 4
+#'   rounds of at least 100 simulations each.
 #' @param print_summary If \code{TRUE}, prints the summary statistics to the console.
 #' @param sim_include One of `"REG"`, `"POST"`, `"DRAFT"` (the default).
 #'   Simulation will behave as follows:
@@ -30,7 +28,13 @@
 #'     \item{POST}{Do REG + simulate the postseason}
 #'     \item{DRAFT}{Do POST + compute draft order}
 #'   }
-#' @description This function simulates a given NFL season multiple times using custom functions
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' `simulate_nfl()` was deprecated in nflseedR 2.1.0. Please use
+#' [nfl_simulations()] instead.
+#'
+#' This function simulates a given NFL season multiple times using custom functions
 #'   to estimate and simulate game results and computes the outcome of the given
 #'   season including playoffs and draft order.
 #'   It is possible to run the function in parallel processes by calling the
@@ -112,20 +116,23 @@
 #' dplyr::glimpse(sim)
 #' })
 #' }
-simulate_nfl <- function(nfl_season = NULL,
-                         process_games = NULL,
-                         ...,
-                         playoff_seeds = ifelse(nfl_season >= 2020, 7, 6),
-                         if_ended_today = FALSE,
-                         fresh_season = FALSE,
-                         fresh_playoffs = FALSE,
-                         tiebreaker_depth = 3,
-                         test_week = NULL,
-                         simulations = 1000,
-                         sims_per_round = max(ceiling(simulations / future::availableCores() * 2), 100),
-                         .debug = FALSE,
-                         print_summary = FALSE,
-                         sim_include = c("DRAFT", "REG", "POST")) {
+simulate_nfl <- function(
+  nfl_season = NULL,
+  process_games = NULL,
+  ...,
+  playoff_seeds = ifelse(nfl_season >= 2020, 7, 6),
+  if_ended_today = FALSE,
+  fresh_season = FALSE,
+  fresh_playoffs = FALSE,
+  tiebreaker_depth = 3,
+  test_week = NULL,
+  simulations = 1000,
+  sims_per_round = max(ceiling(simulations / 4), 100),
+  .debug = FALSE,
+  print_summary = FALSE,
+  sim_include = c("DRAFT", "REG", "POST")
+) {
+  lifecycle::deprecate_warn("2.1.0", "simulate_nfl()", "nfl_simulations()")
 
   sim_include <- rlang::arg_match0(sim_include, c("REG", "POST", "DRAFT"))
 
@@ -157,7 +164,10 @@ simulate_nfl <- function(nfl_season = NULL,
         if ("elo" %in% names(args)) {
           # pull from custom arguments
           teams <- teams |>
-            dplyr::inner_join(args$elo |> select(team, elo), by = c("team" = "team"))
+            dplyr::inner_join(
+              args$elo |> select(team, elo),
+              by = c("team" = "team")
+            )
         } else {
           # start everyone at a random default elo
           ratings <- tibble(
@@ -174,9 +184,15 @@ simulate_nfl <- function(nfl_season = NULL,
 
       # mark estimate, wp, and result for games
       games <- games |>
-        dplyr::inner_join(ratings, by = c("sim" = "sim", "away_team" = "team")) |>
+        dplyr::inner_join(
+          ratings,
+          by = c("sim" = "sim", "away_team" = "team")
+        ) |>
         dplyr::rename(away_elo = elo) |>
-        dplyr::inner_join(ratings, by = c("sim" = "sim", "home_team" = "team")) |>
+        dplyr::inner_join(
+          ratings,
+          by = c("sim" = "sim", "home_team" = "team")
+        ) |>
         dplyr::rename(home_elo = elo) |>
         dplyr::mutate(
           elo_diff = home_elo - away_elo,
@@ -187,7 +203,7 @@ simulate_nfl <- function(nfl_season = NULL,
           estimate = elo_diff / 25,
           result = case_when(
             is.na(result) & week == week_num ~
-            as.integer(round_out(rnorm(n(), estimate, 13))),
+              as.integer(round_out(rnorm(n(), estimate, 13))),
             TRUE ~ as.integer(result)
           ),
           outcome = case_when(
@@ -206,23 +222,31 @@ simulate_nfl <- function(nfl_season = NULL,
           elo_shift = 20 * elo_mult * (outcome - wp)
         ) |>
         dplyr::select(
-          -away_elo, -home_elo, -elo_diff, -wp, -estimate,
-          -outcome, -elo_input, -elo_mult
+          -away_elo,
+          -home_elo,
+          -elo_diff,
+          -wp,
+          -estimate,
+          -outcome,
+          -elo_input,
+          -elo_mult
         )
 
       # apply elo shifts
       teams <- teams |>
-        dplyr::left_join(games |>
-          filter(week == week_num) |>
-          select(sim, away_team, elo_shift),
-        by = c("sim" = "sim", "team" = "away_team")
+        dplyr::left_join(
+          games |>
+            filter(week == week_num) |>
+            select(sim, away_team, elo_shift),
+          by = c("sim" = "sim", "team" = "away_team")
         ) |>
         dplyr::mutate(elo = elo - ifelse(!is.na(elo_shift), elo_shift, 0)) |>
         dplyr::select(-elo_shift) |>
-        dplyr::left_join(games |>
-          filter(week == week_num) |>
-          select(sim, home_team, elo_shift),
-        by = c("sim" = "sim", "team" = "home_team")
+        dplyr::left_join(
+          games |>
+            filter(week == week_num) |>
+            select(sim, home_team, elo_shift),
+          by = c("sim" = "sim", "team" = "home_team")
         ) |>
         dplyr::mutate(elo = elo + ifelse(!is.na(elo_shift), elo_shift, 0)) |>
         dplyr::select(-elo_shift)
@@ -237,13 +261,15 @@ simulate_nfl <- function(nfl_season = NULL,
 
   # Catch invalid input
 
-  if (!all(
-    is.null(nfl_season) || is_single_digit_numeric(nfl_season),
-    is.null(test_week) || is_single_digit_numeric(test_week),
-    is_single_digit_numeric(tiebreaker_depth),
-    is_single_digit_numeric(simulations),
-    is_single_digit_numeric(sims_per_round)
-  )) {
+  if (
+    !all(
+      is.null(nfl_season) || is_single_digit_numeric(nfl_season),
+      is.null(test_week) || is_single_digit_numeric(test_week),
+      is_single_digit_numeric(tiebreaker_depth),
+      is_single_digit_numeric(simulations),
+      is_single_digit_numeric(sims_per_round)
+    )
+  ) {
     cli::cli_abort(
       "One or more of the parameters {.arg nfl_season}, {.arg tiebreaker_depth}, \\
       {.arg test_week}, {.arg simulations} and {.arg sims_per_round} are not \\
@@ -265,8 +291,15 @@ simulate_nfl <- function(nfl_season = NULL,
   report("Loading games data")
   schedule <- nflreadr::load_schedules() |>
     select(
-      season, game_type, week, away_team, home_team,
-      away_rest, home_rest, location, result
+      season,
+      game_type,
+      week,
+      away_team,
+      home_team,
+      away_rest,
+      home_rest,
+      location,
+      result
     )
 
   if (is.null(nfl_season)) {
@@ -277,19 +310,23 @@ simulate_nfl <- function(nfl_season = NULL,
     filter(season == nfl_season) |>
     select(-season)
 
-  if (nrow(schedule) == 0)
-  {
+  if (nrow(schedule) == 0) {
     fn <- paste0(
       "https://github.com/nflverse/nfldata/blob/master/fake_schedule_",
       nfl_season,
       ".csv?raw=true"
     )
-    tryCatch({
-      schedule <- data.table::fread(fn) |> tibble::as_tibble()
-      cli::cli_alert_info("No actual schedule exists for {.val {nfl_season}}, using fake schedule with correct opponents.")
-    }, error = function(cond) {
-      cli::cli_abort("Unable to locate a schedule for {.val {nfl_season}}")
-    })
+    tryCatch(
+      {
+        schedule <- data.table::fread(fn) |> tibble::as_tibble()
+        cli::cli_alert_info(
+          "No actual schedule exists for {.val {nfl_season}}, using fake schedule with correct opponents."
+        )
+      },
+      error = function(cond) {
+        cli::cli_abort("Unable to locate a schedule for {.val {nfl_season}}")
+      }
+    )
   }
 
   #### PREPROCESSING ####
@@ -329,13 +366,15 @@ simulate_nfl <- function(nfl_season = NULL,
   }
 
   if (sim_rounds > 1 && is_sequential()) {
-    cli::cli_inform(c(
-      "i" = "Computation in multiple rounds can be accelerated
+    cli::cli_inform(
+      c(
+        "i" = "Computation in multiple rounds can be accelerated
             with parallel processing.",
-      "i" = "You should consider calling a {.code future::plan()}.
+        "i" = "You should consider calling a {.code future::plan()}.
             Please see the function documentation for further information.",
-      "i" = "Will go on sequentially..."
-    ), wrap = TRUE
+        "i" = "Will go on sequentially..."
+      ),
+      wrap = TRUE
     )
   }
 
@@ -367,13 +406,17 @@ simulate_nfl <- function(nfl_season = NULL,
     )
   })
 
-  if (isTRUE(.debug)) eval(run) else suppressMessages(eval(run))
+  if (isTRUE(.debug)) {
+    eval(run)
+  } else {
+    suppressMessages(eval(run))
+  }
 
   if (!is.null(test_week)) {
     report(
       "Aborting and returning your {.code process_games} function's \\
-      results from Week {test_week}"
-      , wrap = TRUE
+      results from Week {test_week}",
+      wrap = TRUE
     )
     return(all[[1]])
   }
@@ -399,7 +442,9 @@ simulate_nfl <- function(nfl_season = NULL,
   # If we simulate regular season only this will be < 20. We don't really simulate
   # postseason then and set sb_exit to NA which result in NA percentages of sb
   # and conf columns
-  if(sb_exit < 20) sb_exit <- NA_real_
+  if (sb_exit < 20) {
+    sb_exit <- NA_real_
+  }
 
   overall <- all_teams |>
     group_by(conf, division, team) |>
@@ -417,8 +462,14 @@ simulate_nfl <- function(nfl_season = NULL,
 
   team_wins <-
     tibble(
-      team = rep(sort(unique(all_teams$team)), each = max(all_teams$games) * 2 + 1),
-      wins = rep(seq(0, max(all_teams$games), 0.5), length(unique(all_teams$team)))
+      team = rep(
+        sort(unique(all_teams$team)),
+        each = max(all_teams$games) * 2 + 1
+      ),
+      wins = rep(
+        seq(0, max(all_teams$games), 0.5),
+        length(unique(all_teams$team))
+      )
     ) |>
     inner_join(
       all_teams |> select(team, true_wins),
@@ -449,7 +500,9 @@ simulate_nfl <- function(nfl_season = NULL,
 
   report("DONE!")
 
-  if (isTRUE(print_summary)) print(overall)
+  if (isTRUE(print_summary)) {
+    print(overall)
+  }
 
   out <- structure(
     list(

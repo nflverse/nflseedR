@@ -39,6 +39,7 @@ Uses the R package gt to create a pretty html table of NFL standings.
 }
 
 \examples{
+\dontshow{if (rlang::is_installed(c("gt (>= 0.9.0)", "scales (>= 1.2.0)", "nflplotR (>= 1.2.0)"))) withAutoprint(\{ # examplesIf}
 \donttest{
 # Calculate standings
 s <- nflreadr::load_schedules(2024) |>
@@ -50,4 +51,5 @@ tbl2 <- nfl_standings_prettify(s, grp_by = "nfl", order_by = "draft_rank")
 
 # The output of tbl1 and tbl2 is given in the above images.
 }
+\dontshow{\}) # examplesIf}
 }

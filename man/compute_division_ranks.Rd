@@ -67,7 +67,10 @@ tie-breaking functions.}
 }
 }
 \description{
-Compute NFL Division Rankings using Game Results
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{compute_division_ranks()} was deprecated in nflseedR 2.1.0. Please use
+\code{\link[=nfl_standings]{nfl_standings()}} instead.
 }
 \examples{
 \donttest{
@@ -76,7 +79,7 @@ old <- options(list(digits = 3, tibble.print_min = 64))
 library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
-nflseedR::load_sharpe_games() |>
+nflreadr::load_schedules() |>
   dplyr::filter(season \%in\% 2019:2020) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result) |>
   nflseedR::compute_division_ranks() |>

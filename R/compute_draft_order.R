@@ -1,5 +1,11 @@
 #' Compute NFL Draft Order using Game Results and Divisional Rankings
 #'
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' `compute_draft_order()` was deprecated in nflseedR 2.1.0. Please use
+#' [nfl_standings()] instead.
+#'
 #' @inheritParams compute_division_ranks
 #' @param teams The division standings data frame including playoff seeds as
 #' computed by \code{\link{compute_conference_seeds}}
@@ -17,7 +23,7 @@
 #'
 #' try({#to avoid CRAN test problems
 #' games <-
-#'   nflseedR::load_sharpe_games() |>
+#'   nflreadr::load_schedules() |>
 #'   dplyr::filter(season %in% 2018:2019) |>
 #'   dplyr::select(sim = season, game_type, week, away_team, home_team, result)
 #'
@@ -29,11 +35,32 @@
 #' # Restore old options
 #' options(old)
 #' }
-compute_draft_order <- function(teams,
-                                games,
-                                h2h = NULL,
-                                tiebreaker_depth = 3,
-                                .debug = FALSE) {
+compute_draft_order <- function(
+  teams,
+  games,
+  h2h = NULL,
+  tiebreaker_depth = 3,
+  .debug = FALSE
+) {
+  lifecycle::deprecate_warn("2.1.0", "compute_draft_order()", "nfl_standings()")
+  legacy_compute_draft_order(
+    teams = teams,
+    games = games,
+    h2h = h2h,
+    tiebreaker_depth = tiebreaker_depth,
+    .debug = .debug
+  )
+}
+
+# The implementation, called by the wrapper above and by simulate_nfl()
+# without the deprecation warning
+legacy_compute_draft_order <- function(
+  teams,
+  games,
+  h2h = NULL,
+  tiebreaker_depth = 3,
+  .debug = FALSE
+) {
   # catch invalid input
   if (!isTRUE(tiebreaker_depth %in% 1:3)) {
     stop(
@@ -42,7 +69,9 @@ compute_draft_order <- function(teams,
     )
   }
 
-  if (!is_tibble(teams)) teams <- teams$standings
+  if (!is_tibble(teams)) {
+    teams <- teams$standings
+  }
 
   required_vars <- c(
     "sim",
@@ -53,7 +82,10 @@ compute_draft_order <- function(teams,
     "result"
   )
 
-  if (!sum(names(games) %in% required_vars, na.rm = TRUE) >= 6 | !is.data.frame(games)) {
+  if (
+    !sum(names(games) %in% required_vars, na.rm = TRUE) >= 6 |
+      !is.data.frame(games)
+  ) {
     cli::cli_abort(
       "The argument {.arg games} has to be a data frame including \\
       all of the following variables: {.val {required_vars}}!"
@@ -65,7 +97,7 @@ compute_draft_order <- function(teams,
       "Can't compute draft order for an incomplete season. It looks like the \\
        {.arg games} dataframe is missing the game_type {.val SB}!"
     )
-  } else if (any(is.na(games$result[games$game_type == "SB"]))){
+  } else if (any(is.na(games$result[games$game_type == "SB"]))) {
     cli::cli_abort(
       "Can't compute draft order for an incomplete season. It looks like the \\
        {.arg games} dataframe is missing the result for game_type {.val SB}!"
@@ -82,7 +114,7 @@ compute_draft_order <- function(teams,
 
   games <- strip_nflverse_attributes(games)
 
-  if (any(is.na(teams$exit))){
+  if (any(is.na(teams$exit))) {
     # week tracker
     week_num <- games |>
       filter(game_type == "REG") |>
@@ -114,7 +146,6 @@ compute_draft_order <- function(teams,
 
     # playoff weeks
     for (week_num in first_playoff_week:week_max) {
-
       # record losers
       teams <- games |>
         filter(week == week_num) |>
@@ -171,8 +202,7 @@ compute_draft_order <- function(teams,
   max_do_num <- min(length(unique(teams$team)), 32)
 
   # draft order loop
-  for (do_num in rev(seq_len(max_do_num)))
-  {
+  for (do_num in rev(seq_len(max_do_num))) {
     # progress
     report("Calculating draft order #{do_num}")
 
@@ -185,7 +215,12 @@ compute_draft_order <- function(teams,
       filter(sos == max(sos)) |>
       mutate(draft_order = ifelse(n() == 1, do_num, draft_order)) |>
       ungroup() |>
-      break_draft_ties(do_num, h2h = h2h, tb_depth = tiebreaker_depth, .debug = .debug)
+      break_draft_ties(
+        do_num,
+        h2h = h2h,
+        tb_depth = tiebreaker_depth,
+        .debug = .debug
+      )
 
     # store updates
     teams <- teams |>

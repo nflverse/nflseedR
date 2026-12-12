@@ -1,18 +1,19 @@
-simulate_round <- function(sim_round,
-                           sim_rounds,
-                           sims_per_round,
-                           schedule,
-                           simulations,
-                           weeks_to_sim,
-                           process_games,
-                           ...,
-                           tiebreaker_depth,
-                           test_week,
-                           .debug,
-                           playoff_seeds,
-                           p,
-                           sim_include) {
-
+simulate_round <- function(
+  sim_round,
+  sim_rounds,
+  sims_per_round,
+  schedule,
+  simulations,
+  weeks_to_sim,
+  process_games,
+  ...,
+  tiebreaker_depth,
+  test_week,
+  .debug,
+  playoff_seeds,
+  p,
+  sim_include
+) {
   # iteration sims
   iter_sims <- sims_per_round * (sim_round - 1) + seq_len(sims_per_round)
   iter_sims <- iter_sims[iter_sims <= simulations]
@@ -34,17 +35,16 @@ simulate_round <- function(sim_round,
   # playoff seeds bounds checking
   max_seeds <- teams |>
     group_by(sim, conf) |>
-    summarize(count=n()) |>
+    summarize(count = n()) |>
     ungroup() |>
     pull(count) |>
     min()
   if (playoff_seeds < 1 || playoff_seeds > max_seeds) {
-    stop("`playoff_seeds` must be between 1 and ",max_seeds)
+    stop("`playoff_seeds` must be between 1 and ", max_seeds)
   }
 
   # function to simulate a week
   simulate_week <- function(teams, games, week_num, test_week, ...) {
-
     # recall old data for comparison
     old_teams <- teams
     old_games <- games |>
@@ -72,15 +72,20 @@ simulate_round <- function(sim_round,
         } else {
           if (nrow(teams) != nrow(old_teams)) {
             problems[length(problems) + 1] <- paste(
-              "`teams` changed from", nrow(old_teams), "to",
-              nrow(teams), "rows",
+              "`teams` changed from",
+              nrow(old_teams),
+              "to",
+              nrow(teams),
+              "rows",
               collapse = " "
             )
           }
           for (cname in colnames(old_teams)) {
             if (!(cname %in% colnames(teams))) {
               problems[length(problems) + 1] <- paste(
-                "`teams` column `", cname, "` was removed"
+                "`teams` column `",
+                cname,
+                "` was removed"
               )
             }
           }
@@ -95,15 +100,20 @@ simulate_round <- function(sim_round,
         } else {
           if (nrow(games) != nrow(old_games)) {
             problems[length(problems) + 1] <- paste(
-              "`games` changed from", nrow(old_games), "to",
-              nrow(games), "rows",
+              "`games` changed from",
+              nrow(old_games),
+              "to",
+              nrow(games),
+              "rows",
               collapse = " "
             )
           }
           for (cname in colnames(old_games)) {
             if (!(cname %in% colnames(games)) && cname != ".old_result") {
               problems[length(problems) + 1] <- paste(
-                "`teams` column `", cname, "` was removed"
+                "`teams` column `",
+                cname,
+                "` was removed"
               )
             }
           }
@@ -115,29 +125,35 @@ simulate_round <- function(sim_round,
     problems <- paste(problems, collapse = ", ")
     if (problems != "") {
       stop(
-        "During Week ", week_num, ", your `process_games()` function had the ",
-        "following issues: ", problems, ". "
+        "During Week ",
+        week_num,
+        ", your `process_games()` function had the ",
+        "following issues: ",
+        problems,
+        ". "
       )
     }
 
     # identify improper results values
     problems <- old_games |>
       inner_join(games, by = intersect(colnames(old_games), colnames(games))) |>
-      mutate(problem = case_when(
-        week == week_num & is.na(result) ~
-        "a result from the current week is missing",
-        week != week_num & !is.na(.old_result) & is.na(result) ~
-        "a known result outside the current week was blanked out",
-        week != week_num & is.na(.old_result) & !is.na(result) ~
-        "a result outside the current week was entered",
-        week != week_num & .old_result != result ~
-        "a known result outside the current week was updated",
-        !is.na(.old_result) & is.na(result) ~
-        "a known result was blanked out",
-        !is.na(result) & result == 0 & game_type != "REG" ~
-        "a playoff game resulted in a tie (had result == 0)",
-        TRUE ~ NA_character_
-      )) |>
+      mutate(
+        problem = case_when(
+          week == week_num & is.na(result) ~
+            "a result from the current week is missing",
+          week != week_num & !is.na(.old_result) & is.na(result) ~
+            "a known result outside the current week was blanked out",
+          week != week_num & is.na(.old_result) & !is.na(result) ~
+            "a result outside the current week was entered",
+          week != week_num & .old_result != result ~
+            "a known result outside the current week was updated",
+          !is.na(.old_result) & is.na(result) ~
+            "a known result was blanked out",
+          !is.na(result) & result == 0 & game_type != "REG" ~
+            "a playoff game resulted in a tie (had result == 0)",
+          TRUE ~ NA_character_
+        )
+      ) |>
       filter(!is.na(problem)) |>
       pull(problem) |>
       unique() |>
@@ -146,8 +162,12 @@ simulate_round <- function(sim_round,
     # report result value problems
     if (problems != "") {
       stop(
-        "During Week ", week_num, ", your `process_games()` function had the",
-        "following issues: ", problems, ". Make sure you only change results ",
+        "During Week ",
+        week_num,
+        ", your `process_games()` function had the",
+        "following issues: ",
+        problems,
+        ". Make sure you only change results ",
         "when week == week_num & is.na(result)"
       )
     }
@@ -156,8 +176,7 @@ simulate_round <- function(sim_round,
   }
 
   # simulate remaining regular season games
-  for (week_num in weeks_to_sim)
-  {
+  for (week_num in weeks_to_sim) {
     return_value <-
       simulate_week(teams, games, week_num, test_week, ...)
     if (!is.null(test_week) && week_num == test_week) {
@@ -169,12 +188,12 @@ simulate_round <- function(sim_round,
   #### FIND DIVISIONAL STANDINGS AND PLAYOFF SEEDINGS ####
 
   standings_and_h2h <- games |>
-    compute_division_ranks(
+    legacy_compute_division_ranks(
       tiebreaker_depth = tiebreaker_depth,
       .debug = .debug
     )
   standings_and_h2h <- standings_and_h2h |>
-    compute_conference_seeds(
+    legacy_compute_conference_seeds(
       h2h = standings_and_h2h$h2h,
       tiebreaker_depth = tiebreaker_depth,
       .debug = .debug,
@@ -182,13 +201,15 @@ simulate_round <- function(sim_round,
     )
 
   teams <- teams |>
-    inner_join(standings_and_h2h$standings,
+    inner_join(
+      standings_and_h2h$standings,
       by = intersect(colnames(teams), colnames(standings_and_h2h$standings))
     )
   h2h_df <- standings_and_h2h$h2h
 
   #### PLAYOFFS ####
-  if (sim_include != "REG"){# sim_include allows us to skip playoff simulation
+  if (sim_include != "REG") {
+    # sim_include allows us to skip playoff simulation
 
     # week tracker
     week_num <- games |>
@@ -322,23 +343,40 @@ simulate_round <- function(sim_round,
   }
 
   #### DRAFT ORDER ####
-  if (sim_include == "DRAFT"){
+  if (sim_include == "DRAFT") {
     teams <- standings_and_h2h |>
-      compute_draft_order(
+      legacy_compute_draft_order(
         games = games,
         h2h = h2h_df,
         tiebreaker_depth = tiebreaker_depth,
         .debug = .debug
       )
   } else {
-    if (!is_tibble(teams)) teams <- teams$standings
+    if (!is_tibble(teams)) {
+      teams <- teams$standings
+    }
     teams$draft_order <- NA_real_
     teams <- teams |>
       dplyr::select(
         dplyr::any_of(c(
-          "sim", "team", "conf", "division", "games",
-          "wins", "true_wins", "losses", "ties", "win_pct", "div_pct",
-          "conf_pct", "sov", "sos", "div_rank", "seed", "exit", "draft_order"
+          "sim",
+          "team",
+          "conf",
+          "division",
+          "games",
+          "wins",
+          "true_wins",
+          "losses",
+          "ties",
+          "win_pct",
+          "div_pct",
+          "conf_pct",
+          "sov",
+          "sos",
+          "div_rank",
+          "seed",
+          "exit",
+          "draft_order"
         ))
       )
   }

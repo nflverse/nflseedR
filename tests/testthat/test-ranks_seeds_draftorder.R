@@ -8,6 +8,7 @@ test_that("compute_division_ranks() works for multiple seasons", {
   # for the moment, we skip tests if that version of dplyr is installed
   skip_if_not(packageVersion("dplyr") < "1.1.1")
 
+  withr::local_options(lifecycle_verbosity = "quiet")
   ref <- readRDS("reference_div_ranks.rds")
 
   div_ranks <- g |>
@@ -24,6 +25,7 @@ test_that("compute_conference_seeds() works for multiple seasons", {
   # for the moment, we skip tests if that version of dplyr is installed
   skip_if_not(packageVersion("dplyr") < "1.1.1")
 
+  withr::local_options(lifecycle_verbosity = "quiet")
   ref <- readRDS("reference_conf_seeds.rds")
 
   conf_seeds <- g |>
@@ -41,6 +43,7 @@ test_that("compute_draft_order() works for multiple seasons", {
   # for the moment, we skip tests if that version of dplyr is installed
   skip_if_not(packageVersion("dplyr") < "1.1.1")
 
+  withr::local_options(lifecycle_verbosity = "quiet")
   ref <- readRDS("reference_draft_order.rds")
 
   draft_order <- g |>
@@ -49,4 +52,13 @@ test_that("compute_draft_order() works for multiple seasons", {
     compute_draft_order(games = g, h2h = .$h2h)
 
   expect_identical(draft_order, ref)
+})
+
+test_that("compute_division_ranks(), compute_conference_seeds() and compute_draft_order() are deprecated", {
+  withr::local_options(lifecycle_verbosity = "warning")
+  expect_snapshot({
+    compute_division_ranks(games = NULL) |> try(silent = TRUE)
+    compute_conference_seeds(teams = NULL) |> try(silent = TRUE)
+    compute_draft_order(teams = NULL, games = NULL) |> try(silent = TRUE)
+  })
 })
