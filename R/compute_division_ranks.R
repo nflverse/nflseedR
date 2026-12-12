@@ -1,5 +1,11 @@
 #' Compute NFL Division Rankings using Game Results
 #'
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' `compute_division_ranks()` was deprecated in nflseedR 2.1.0. Please use
+#' [nfl_standings()] instead.
+#'
 #' @param games A data frame containing real or simulated game scores. The
 #' following variables are required:
 #' \describe{
@@ -65,11 +71,36 @@
 #' # Restore old options
 #' options(old)
 #' }
-compute_division_ranks <- function(games,
-                                   teams = NULL,
-                                   tiebreaker_depth = 3,
-                                   .debug = FALSE,
-                                   h2h = NULL) {
+compute_division_ranks <- function(
+  games,
+  teams = NULL,
+  tiebreaker_depth = 3,
+  .debug = FALSE,
+  h2h = NULL
+) {
+  lifecycle::deprecate_warn(
+    "2.1.0",
+    "compute_division_ranks()",
+    "nfl_standings()"
+  )
+  legacy_compute_division_ranks(
+    games = games,
+    teams = teams,
+    tiebreaker_depth = tiebreaker_depth,
+    .debug = .debug,
+    h2h = h2h
+  )
+}
+
+# The implementation, called by the wrapper above and by simulate_nfl()
+# without the deprecation warning
+legacy_compute_division_ranks <- function(
+  games,
+  teams = NULL,
+  tiebreaker_depth = 3,
+  .debug = FALSE,
+  h2h = NULL
+) {
   # catch invalid input
   if (!isTRUE(tiebreaker_depth %in% 1:3)) {
     cli::cli_abort(
@@ -87,14 +118,18 @@ compute_division_ranks <- function(games,
     "result"
   )
 
-  if (!sum(names(games) %in% required_vars, na.rm = TRUE) >= 6 | !is.data.frame(games)) {
+  if (
+    !sum(names(games) %in% required_vars, na.rm = TRUE) >= 6 |
+      !is.data.frame(games)
+  ) {
     cli::cli_abort(
       "The argument {.arg games} has to be a data frame including \\
       all of the following variables: {.val {required_vars}}!"
     )
   }
 
-  if (is.null(teams)) { # compute teams df from games df
+  if (is.null(teams)) {
+    # compute teams df from games df
     pivot_games <- games |>
       select(sim, home_team, away_team) |>
       pivot_longer(cols = c("home_team", "away_team"), values_to = "team") |>
@@ -134,7 +169,8 @@ compute_division_ranks <- function(games,
   teams <- teams |>
     inner_join(games_doubled, by = c("sim", "team")) |>
     filter(game_type == "REG") |>
-    inner_join(teams,
+    inner_join(
+      teams,
       by = c("sim" = "sim", "opp" = "team"),
       suffix = c("", "_opp")
     ) |>
@@ -143,15 +179,32 @@ compute_division_ranks <- function(games,
       div_game = ifelse(division == division_opp, 1, 0),
       conf_game = ifelse(conf == conf_opp, 1, 0)
     ) |>
-    group_by(sim, conf, division, team, games, wins, true_wins, losses, ties, win_pct) |>
+    group_by(
+      sim,
+      conf,
+      division,
+      team,
+      games,
+      wins,
+      true_wins,
+      losses,
+      ties,
+      win_pct
+    ) |>
     summarize(
-      div_pct = ifelse(sum(div_game) == 0, 0.5,
+      div_pct = ifelse(
+        sum(div_game) == 0,
+        0.5,
         sum(div_game * outcome) / sum(div_game)
       ),
-      conf_pct = ifelse(sum(conf_game) == 0, 0.5,
+      conf_pct = ifelse(
+        sum(conf_game) == 0,
+        0.5,
         sum(conf_game * outcome) / sum(conf_game)
       ),
-      sov = ifelse(sum(outcome == 1) == 0, 0,
+      sov = ifelse(
+        sum(outcome == 1) == 0,
+        0,
         sum(wins_opp * (outcome == 1)) /
           sum(games_opp * (outcome == 1))
       ),
@@ -164,12 +217,15 @@ compute_division_ranks <- function(games,
     report("Calculating head to head")
     h2h <- teams |>
       select(sim, team) |>
-      inner_join(teams |> select(sim, team),
-        by = "sim", suffix = c("", "_opp")
+      inner_join(
+        teams |> select(sim, team),
+        by = "sim",
+        suffix = c("", "_opp")
       ) |>
       rename(opp = team_opp) |>
       arrange(sim, team, opp) |>
-      left_join(games_doubled |> filter(game_type == "REG"),
+      left_join(
+        games_doubled |> filter(game_type == "REG"),
         by = c("sim", "team", "opp")
       ) |>
       group_by(sim, team, opp) |>
@@ -201,7 +257,12 @@ compute_division_ranks <- function(games,
       filter(win_pct == max(win_pct)) |>
       mutate(div_rank = ifelse(n() == 1, dr, div_rank)) |>
       ungroup() |>
-      break_division_ties(dr, h2h = h2h, tb_depth = tiebreaker_depth, .debug = .debug)
+      break_division_ties(
+        dr,
+        h2h = h2h,
+        tb_depth = tiebreaker_depth,
+        .debug = .debug
+      )
 
     # store updates
     teams <- teams |>

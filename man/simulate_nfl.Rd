@@ -85,6 +85,11 @@ summary statistics across all simulated seasons, and the simulation parameters. 
 please see \href{https://nflseedr.com/articles/articles/nflsim.html#simulation-output}{the package website}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{simulate_nfl()} was deprecated in nflseedR 2.1.0. Please use
+\code{\link[=nfl_simulations]{nfl_simulations()}} instead.
+
 This function simulates a given NFL season multiple times using custom functions
 to estimate and simulate game results and computes the outcome of the given
 season including playoffs and draft order.

@@ -4,11 +4,16 @@ This release computes standings with a new C++ engine that is many times faster 
 
 ## Breaking changes
 
-* `load_sharpe_games()`, deprecated since nflseedR 2.0.0, is now defunct. Please use `nflreadr::load_schedules()` instead.
 * `nfl_standings()` uses R's random number generator differently for ties decided by coin toss, so results with a given `set.seed()` differ from previous versions.
 * `nfl_standings()` errors on team abbreviations other than the 32 current ones (e.g. `"STL"`, `"SD"`, `"OAK"`, `"LAR"`). Use `nflreadr::clean_team_abbrs()` to convert old abbreviations.
 * `nfl_standings()` errors if `tiebreaker_depth = "POINTS"` but `games` has no scores.
 * `nfl_standings()` returns `NA` division, conference and draft ranks for a season until every team has played a game.
+
+## Deprecations
+
+* `compute_division_ranks()`, `compute_conference_seeds()` and `compute_draft_order()` are deprecated. Please use `nfl_standings()` instead, which computes division, conference and draft ranks in one call and follows the NFL tiebreaking rules more closely.
+* `load_sharpe_games()`, deprecated since nflseedR 2.0.0, is now defunct. Please use `nflreadr::load_schedules()` instead.
+* `simulate_nfl()` is deprecated. Please use `nfl_simulations()` instead.
 
 ## New features
 

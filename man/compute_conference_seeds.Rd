@@ -49,7 +49,10 @@ tie-breaking functions.}
 }
 }
 \description{
-Compute NFL Playoff Seedings using Game Results and Divisional Rankings
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{compute_conference_seeds()} was deprecated in nflseedR 2.1.0. Please use
+\code{\link[=nfl_standings]{nfl_standings()}} instead.
 }
 \examples{
 \donttest{

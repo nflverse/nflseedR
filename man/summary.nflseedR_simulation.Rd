@@ -32,17 +32,17 @@ library(nflseedR)
 # internal parallelization requires a L'Ecuyer-CMRG random number generator
 set.seed(19980310, kind = "L'Ecuyer-CMRG")
 
-# Simulate the season 20 times in 1 round
-sim <- nflseedR::simulate_nfl(
-  nfl_season = 2021,
-  fresh_season = TRUE,
-  simulations = 20
+# Simulate the example season 20 times in 2 chunks
+sim <- nflseedR::nfl_simulations(
+  games = nflseedR::sims_games_example,
+  simulations = 20,
+  chunks = 2
 )
 
 # Create Summary Tables
 tbl <- summary(sim)
 
-# The output of tbl is given in the above image.
+# A table like tbl is shown in the above image.
 }
 \dontshow{\}) # examplesIf}
 }

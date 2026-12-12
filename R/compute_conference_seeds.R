@@ -1,5 +1,11 @@
 #' Compute NFL Playoff Seedings using Game Results and Divisional Rankings
 #'
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' `compute_conference_seeds()` was deprecated in nflseedR 2.1.0. Please use
+#' [nfl_standings()] instead.
+#'
 #' @inheritParams compute_division_ranks
 #' @param teams The division standings data frame as computed by
 #'  \code{\link{compute_division_ranks}}
@@ -34,11 +40,36 @@
 #' # Restore old options
 #' options(old)
 #' }
-compute_conference_seeds <- function(teams,
-                                     h2h = NULL,
-                                     tiebreaker_depth = 3,
-                                     .debug = FALSE,
-                                     playoff_seeds = 7) {
+compute_conference_seeds <- function(
+  teams,
+  h2h = NULL,
+  tiebreaker_depth = 3,
+  .debug = FALSE,
+  playoff_seeds = 7
+) {
+  lifecycle::deprecate_warn(
+    "2.1.0",
+    "compute_conference_seeds()",
+    "nfl_standings()"
+  )
+  legacy_compute_conference_seeds(
+    teams = teams,
+    h2h = h2h,
+    tiebreaker_depth = tiebreaker_depth,
+    .debug = .debug,
+    playoff_seeds = playoff_seeds
+  )
+}
+
+# The implementation, called by the wrapper above and by simulate_nfl()
+# without the deprecation warning
+legacy_compute_conference_seeds <- function(
+  teams,
+  h2h = NULL,
+  tiebreaker_depth = 3,
+  .debug = FALSE,
+  playoff_seeds = 7
+) {
   # catch invalid input
   if (!isTRUE(tiebreaker_depth %in% 1:3)) {
     cli::cli_abort(
@@ -47,7 +78,9 @@ compute_conference_seeds <- function(teams,
     )
   }
 
-  if (!is_tibble(teams)) teams <- teams$standings
+  if (!is_tibble(teams)) {
+    teams <- teams$standings
+  }
 
   if (!any((names(teams) %in% "div_rank")) | !is.data.frame(teams)) {
     cli::cli_abort(
@@ -56,7 +89,7 @@ compute_conference_seeds <- function(teams,
     )
   }
 
-  if(is.null(h2h) & tiebreaker_depth > TIEBREAKERS_NONE){
+  if (is.null(h2h) & tiebreaker_depth > TIEBREAKERS_NONE) {
     cli::cli_abort(
       "You asked for tiebreakers but the argument {.arg h2h} is {.val NULL}. \\
        Did you forget to pass the {.val h2h} data frame? It is computed with \\
@@ -68,8 +101,7 @@ compute_conference_seeds <- function(teams,
     mutate(conf_rank = NA_real_)
 
   # seed loop
-  for (seed_num in seq_len(playoff_seeds))
-  {
+  for (seed_num in seq_len(playoff_seeds)) {
     report("Calculating seed #{seed_num}")
 
     # find teams at this seed
@@ -84,7 +116,12 @@ compute_conference_seeds <- function(teams,
       group_by(sim, conf, division) |>
       mutate(div_best_left = (div_rank == min(div_rank))) |>
       ungroup() |>
-      break_conference_ties(seed_num, h2h = h2h, tb_depth = tiebreaker_depth, .debug = .debug)
+      break_conference_ties(
+        seed_num,
+        h2h = h2h,
+        tb_depth = tiebreaker_depth,
+        .debug = .debug
+      )
 
     # store updates
     teams <- teams |>
