@@ -58,7 +58,7 @@ old <- options(list(digits = 3, tibble.print_min = 64))
 library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
-s <- nflseedR::load_sharpe_games() |>
+s <- nflreadr::load_schedules() |>
   dplyr::filter(season \%in\% 2019:2020) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result) |>
   nflseedR::compute_division_ranks()

@@ -63,7 +63,7 @@ library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
 games <-
-  nflseedR::load_sharpe_games() |>
+  nflreadr::load_schedules() |>
   dplyr::filter(season \%in\% 2018:2019) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result)
 

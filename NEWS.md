@@ -4,6 +4,7 @@ This release computes standings with a new C++ engine that is many times faster 
 
 ## Breaking changes
 
+* `load_sharpe_games()`, deprecated since nflseedR 2.0.0, is now defunct. Please use `nflreadr::load_schedules()` instead.
 * `nfl_standings()` uses R's random number generator differently for ties decided by coin toss, so results with a given `set.seed()` differ from previous versions.
 * `nfl_standings()` errors on team abbreviations other than the 32 current ones (e.g. `"STL"`, `"SD"`, `"OAK"`, `"LAR"`). Use `nflreadr::clean_team_abbrs()` to convert old abbreviations.
 * `nfl_standings()` errors if `tiebreaker_depth = "POINTS"` but `games` has no scores.
@@ -28,6 +29,7 @@ This release computes standings with a new C++ engine that is many times faster 
 * `nfl_standings()` ignores `playoff_seeds` if `ranks = "DRAFT"` because draft ranks need all conference ranks.
 * `nflseedR_compute_results()` uses a home field adjustment of 45 elo points instead of 20, which reflects roughly 1.8 actual points of home field advantage. (#65)
 * `nflseedR_compute_results()` and `cpp_compute_results()` add the columns `away_elo` and `home_elo` to `games`, the elo ratings of both teams going into each game. `nfl_simulations()` therefore returns them in its `games` table.
+* `simulate_nfl()` splits the simulations into 4 rounds by default (`sims_per_round`) instead of a number of rounds based on `future::availableCores()`, which is deprecated.
 
 # nflseedR 2.0.2
 
