@@ -8,7 +8,7 @@
 [![CRAN
 status](https://www.r-pkg.org/badges/version-last-release/nflseedR)](https://CRAN.R-project.org/package=nflseedR)
 [![CRAN
-downloads](http://cranlogs.r-pkg.org/badges/grand-total/nflseedR)](https://CRAN.R-project.org/package=nflseedR)
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/nflseedR)](https://CRAN.R-project.org/package=nflseedR)
 [![Dev
 status](https://img.shields.io/github/r-package/v/nflverse/nflseedR/master?label=dev%20version&style=flat-square&logo=github)](https://nflseedr.com/)
 [![R-CMD-check](https://github.com/nflverse/nflseedR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/nflverse/nflseedR/actions/workflows/R-CMD-check.yaml)
@@ -75,8 +75,8 @@ install.packages("nflseedR", repos = c("https://nflverse.r-universe.dev", getOpt
 
 With nflseedR it’s possible to
 
-- calculate NFL standings including deep tie breakers and to
-- simulate complete NFL seasons.
+  - calculate NFL standings including deep tie breakers and to
+  - simulate complete NFL seasons.
 
 For more info, please see **[“Getting started with
 nflseedR”](https://nflseedr.com/articles/nflseedR.html)**

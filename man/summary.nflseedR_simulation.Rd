@@ -11,6 +11,10 @@
 
 \item{...}{additional arguments passed on to the methods (currently not used).}
 }
+\value{
+A gt table (an object of class \code{gt_tbl}) summarizing the
+simulation.
+}
 \description{
 Uses the R package gt to create a pretty html table of the
 nflseedR simulation summary data frame.

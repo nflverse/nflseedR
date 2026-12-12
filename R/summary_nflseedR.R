@@ -4,6 +4,8 @@
 #'   nflseedR simulation summary data frame.
 #' @param object an object for which a summary is desired.
 #' @param ... additional arguments passed on to the methods (currently not used).
+#' @returns A gt table (an object of class `gt_tbl`) summarizing the
+#'   simulation.
 #' @section Output of below example:
 #' \if{html}{\figure{summary_tbl.png}{options: style="width: 75\%;"}}
 #' @examples
