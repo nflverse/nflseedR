@@ -1,6 +1,10 @@
 # Compute NFL Draft Order using Game Results and Divisional Rankings
 
-Compute NFL Draft Order using Game Results and Divisional Rankings
+**\[deprecated\]**
+
+`compute_draft_order()` was deprecated in nflseedR 2.1.0. Please use
+[`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+instead.
 
 ## Usage
 
@@ -110,7 +114,7 @@ library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
 games <-
-  nflseedR::load_sharpe_games() |>
+  nflreadr::load_schedules() |>
   dplyr::filter(season %in% 2018:2019) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result)
 
@@ -118,50 +122,52 @@ s <- games |> nflseedR::compute_division_ranks()
 s <- nflseedR::compute_conference_seeds(s, h2h = s$h2h, playoff_seeds = 6)
 nflseedR::compute_draft_order(s, games = games, h2h = s$h2h)
 })
-#> ℹ 11:45:28 | Calculating team data
-#> ℹ 11:45:28 | Calculating head to head
-#> ℹ 11:45:29 | Calculating division rank #1
-#> ℹ 11:45:29 | Calculating division rank #2
-#> ℹ 11:45:29 | Calculating division rank #3
-#> ℹ 11:45:29 | Calculating division rank #4
-#> ℹ 11:45:29 | Calculating seed #1
-#> ℹ 11:45:29 | Calculating seed #2
-#> ℹ 11:45:29 | Calculating seed #3
-#> ℹ 11:45:29 | Calculating seed #4
-#> ℹ 11:45:29 | Calculating seed #5
-#> ℹ 11:45:29 | Calculating seed #6
-#> ℹ 11:45:29 | Calculating draft order #32
-#> ℹ 11:45:29 | Calculating draft order #31
-#> ℹ 11:45:29 | Calculating draft order #30
-#> ℹ 11:45:29 | Calculating draft order #29
-#> ℹ 11:45:29 | Calculating draft order #28
-#> ℹ 11:45:29 | Calculating draft order #27
-#> ℹ 11:45:29 | Calculating draft order #26
-#> ℹ 11:45:29 | Calculating draft order #25
-#> ℹ 11:45:29 | Calculating draft order #24
-#> ℹ 11:45:29 | Calculating draft order #23
-#> ℹ 11:45:29 | Calculating draft order #22
-#> ℹ 11:45:29 | Calculating draft order #21
-#> ℹ 11:45:29 | Calculating draft order #20
-#> ℹ 11:45:29 | Calculating draft order #19
-#> ℹ 11:45:29 | Calculating draft order #18
-#> ℹ 11:45:29 | Calculating draft order #17
-#> ℹ 11:45:29 | Calculating draft order #16
-#> ℹ 11:45:29 | Calculating draft order #15
-#> ℹ 11:45:29 | Calculating draft order #14
-#> ℹ 11:45:29 | Calculating draft order #13
-#> ℹ 11:45:29 | Calculating draft order #12
-#> ℹ 11:45:29 | Calculating draft order #11
-#> ℹ 11:45:29 | Calculating draft order #10
-#> ℹ 11:45:30 | Calculating draft order #9
-#> ℹ 11:45:30 | Calculating draft order #8
-#> ℹ 11:45:30 | Calculating draft order #7
-#> ℹ 11:45:30 | Calculating draft order #6
-#> ℹ 11:45:30 | Calculating draft order #5
-#> ℹ 11:45:30 | Calculating draft order #4
-#> ℹ 11:45:30 | Calculating draft order #3
-#> ℹ 11:45:30 | Calculating draft order #2
-#> ℹ 11:45:30 | Calculating draft order #1
+#> ℹ 15:37:16 | Calculating team data
+#> ℹ 15:37:16 | Calculating head to head
+#> ℹ 15:37:16 | Calculating division rank #1
+#> ℹ 15:37:16 | Calculating division rank #2
+#> ℹ 15:37:16 | Calculating division rank #3
+#> ℹ 15:37:16 | Calculating division rank #4
+#> ℹ 15:37:16 | Calculating seed #1
+#> ℹ 15:37:17 | Calculating seed #2
+#> ℹ 15:37:17 | Calculating seed #3
+#> ℹ 15:37:17 | Calculating seed #4
+#> ℹ 15:37:17 | Calculating seed #5
+#> ℹ 15:37:17 | Calculating seed #6
+#> Warning: `compute_draft_order()` was deprecated in nflseedR 2.1.0.
+#> ℹ Please use `nfl_standings()` instead.
+#> ℹ 15:37:17 | Calculating draft order #32
+#> ℹ 15:37:17 | Calculating draft order #31
+#> ℹ 15:37:17 | Calculating draft order #30
+#> ℹ 15:37:17 | Calculating draft order #29
+#> ℹ 15:37:17 | Calculating draft order #28
+#> ℹ 15:37:17 | Calculating draft order #27
+#> ℹ 15:37:17 | Calculating draft order #26
+#> ℹ 15:37:17 | Calculating draft order #25
+#> ℹ 15:37:17 | Calculating draft order #24
+#> ℹ 15:37:17 | Calculating draft order #23
+#> ℹ 15:37:17 | Calculating draft order #22
+#> ℹ 15:37:17 | Calculating draft order #21
+#> ℹ 15:37:17 | Calculating draft order #20
+#> ℹ 15:37:17 | Calculating draft order #19
+#> ℹ 15:37:17 | Calculating draft order #18
+#> ℹ 15:37:17 | Calculating draft order #17
+#> ℹ 15:37:17 | Calculating draft order #16
+#> ℹ 15:37:17 | Calculating draft order #15
+#> ℹ 15:37:17 | Calculating draft order #14
+#> ℹ 15:37:17 | Calculating draft order #13
+#> ℹ 15:37:17 | Calculating draft order #12
+#> ℹ 15:37:17 | Calculating draft order #11
+#> ℹ 15:37:17 | Calculating draft order #10
+#> ℹ 15:37:17 | Calculating draft order #9
+#> ℹ 15:37:17 | Calculating draft order #8
+#> ℹ 15:37:17 | Calculating draft order #7
+#> ℹ 15:37:17 | Calculating draft order #6
+#> ℹ 15:37:17 | Calculating draft order #5
+#> ℹ 15:37:17 | Calculating draft order #4
+#> ℹ 15:37:17 | Calculating draft order #3
+#> ℹ 15:37:17 | Calculating draft order #2
+#> ℹ 15:37:17 | Calculating draft order #1
 #> # A tibble: 64 × 18
 #>      sim team  conf  division games  wins true_wins losses  ties win_pct div_pct
 #>    <int> <chr> <chr> <chr>    <int> <dbl>     <int>  <int> <int>   <dbl>   <dbl>

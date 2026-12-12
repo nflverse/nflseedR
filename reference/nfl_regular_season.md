@@ -70,7 +70,7 @@ in a 272 games season), including the following columns:
 
 Since the 2021 season, NFL teams play a 17 game schedule. NFL operations
 explains the anatomy of a schedule here
-<https://operations.nfl.com/gameday/nfl-schedule/creating-the-nfl-schedule/>.
+<https://operations.nfl.com/calendar-events/nfl-schedule/making-the-schedule/>.
 
 A team's opponents are determined based on the following rules:
 
@@ -114,7 +114,7 @@ games <- nflreadr::load_schedules(2025)
 
 # Second compute standings
 standings <- nflseedR::nfl_standings(games, ranks = "DIV")
-#> ℹ 11:45:32 | Compute standings
+#> ℹ 15:37:19 | Compute standings
 
 # Finally compute matchups
 matchups <- nflseedR::nfl_regular_season(standings)

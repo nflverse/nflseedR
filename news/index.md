@@ -1,8 +1,51 @@
 # Changelog
 
-## nflseedR (development version)
+## nflseedR 2.1.0
 
-- Added new function
+This release computes standings with a new C++ engine that is many times
+faster and follows the NFL tiebreaking rules more closely. It also adds
+clinching scenarios and computes regular season schedules.
+
+### Breaking changes
+
+- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+  uses R’s random number generator differently for ties decided by coin
+  toss, so results with a given
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) differ from
+  previous versions.
+- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+  errors on team abbreviations other than the 32 current ones
+  (e.g. `"STL"`, `"SD"`, `"OAK"`, `"LAR"`). Use
+  [`nflreadr::clean_team_abbrs()`](https://nflreadr.nflverse.com/reference/clean_team_abbrs.html)
+  to convert old abbreviations.
+- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+  errors if `tiebreaker_depth = "POINTS"` but `games` has no scores.
+- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+  returns `NA` division, conference and draft ranks for a season until
+  every team has played a game.
+
+### Deprecations
+
+- [`compute_division_ranks()`](https://nflseedr.com/reference/compute_division_ranks.md),
+  [`compute_conference_seeds()`](https://nflseedr.com/reference/compute_conference_seeds.md)
+  and
+  [`compute_draft_order()`](https://nflseedr.com/reference/compute_draft_order.md)
+  are deprecated. Please use
+  [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+  instead, which computes division, conference and draft ranks in one
+  call and follows the NFL tiebreaking rules more closely.
+- [`load_sharpe_games()`](https://nflseedr.com/reference/load_sharpe_games.md),
+  deprecated since nflseedR 2.0.0, is now defunct. Please use
+  [`nflreadr::load_schedules()`](https://nflreadr.nflverse.com/reference/load_schedules.html)
+  instead.
+- [`simulate_nfl()`](https://nflseedr.com/reference/simulate_nfl.md) is
+  deprecated. Please use
+  [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
+  instead.
+
+### New features
+
+- New function
   [`cpp_compute_results()`](https://nflseedr.com/reference/cpp_compute_results.md),
   a C++ port of
   [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md).
@@ -12,58 +55,41 @@
   faster.
   [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md)
   remains the default.
-- Added new experimental function
-  [`nfl_clinching_status()`](https://nflseedr.com/reference/nfl_clinching_status.md).
-  It determines for every team whether it has clinched, is alive in, or
+- New experimental function
+  [`nfl_clinching_status()`](https://nflseedr.com/reference/nfl_clinching_status.md)
+  determines for every team whether it has clinched, is alive for, or
   has been eliminated from the division title, a playoff berth and the
   No. 1 seed, given the games played so far. It returns the current
   standings of
   [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
   with the number of remaining games and the status columns added, and
   can return the results of the remaining games that prove each answer.
-  With `search = TRUE`, it searches answers its proofs leave open by
-  fixing remaining games, which decides more teams late in the season at
-  the cost of time. It agrees with the official NFL clinching flags of
-  every week of 2006 to 2025.
-- Added new function
-  [`nfl_regular_season()`](https://nflseedr.com/reference/nfl_regular_season.md)
-  which computes regular season matchups based on previous season
-  standings and NFL regular season rules.
-  ([\#64](https://github.com/nflverse/nflseedR/issues/64))
-- Changed home field elo point adjustment in
-  [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md)
-  from 20 points to 45 points, which reflects roughly 1.8 actual points
-  in home field advantage.
-  ([\#65](https://github.com/nflverse/nflseedR/issues/65))
-- [`nfl_clinching_status()`](https://nflseedr.com/reference/nfl_clinching_status.md)
-  decides more statuses that depend on ties of many teams, like the
-  No. 1 seed with many games left: its proofs now use which teams end
-  above, level with and below a team, what the tiebreaking steps a group
-  of tied teams has passed say about the records of its teams, and
-  whether all of these records can hold in one way to finish the season.
-  With a single season in `games`, it also puts more effort into these
-  ties, which can take up to about a second longer. Every clinch and
-  elimination of 2006 to 2025 is now found in the same week as in the
-  NFL without `search = TRUE`.
+  With `search = TRUE`, it fixes remaining games to decide statuses its
+  proofs leave open, which helps late in the season at the cost of time.
+  It agrees with the official NFL clinching flags of every week of 2006
+  to 2025 and finds every clinch and elimination in the same week as the
+  NFL, even without `search = TRUE`.
   ([\#72](https://github.com/nflverse/nflseedR/issues/72),
   [\#76](https://github.com/nflverse/nflseedR/issues/76))
-- [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md)
-  and
-  [`cpp_compute_results()`](https://nflseedr.com/reference/cpp_compute_results.md)
-  add the columns `away_elo` and `home_elo` to `games`, the elo ratings
-  of both teams going into each game.
-  [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
-  therefore returns them in its `games` table.
+- New function
+  [`nfl_regular_season()`](https://nflseedr.com/reference/nfl_regular_season.md)
+  computes regular season matchups based on previous season standings
+  and the NFL scheduling rules.
+  ([\#64](https://github.com/nflverse/nflseedR/issues/64))
+- [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
+  gains the argument `return_games`. Set it to `FALSE` to drop the
+  tables `games` and `game_summary` from the output and save a lot of
+  memory if you only need standings.
+
+### Minor improvements and bug fixes
+
+- Installing nflseedR from source now requires a C++20 compiler.
 - [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md),
   [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md),
   and
   [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md)
   are significantly faster thanks to efficiency optimization.
   ([\#66](https://github.com/nflverse/nflseedR/issues/66))
-- [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
-  gains the argument `return_games`. Set it to `FALSE` to drop the
-  tables `games` and `game_summary` from the output and save a lot of
-  memory if you only need standings.
 - [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
   starts faster and sends much less data to parallel workers, so small
   simulations no longer spend most of their time preparing chunks and
@@ -72,11 +98,7 @@
 - [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
   computes standings with a new C++ engine. It is 18 to 46 times faster
   than before and no longer aborts with “Entered infinite loop in draft
-  tiebreaking procedure” when many teams are tied for draft picks. Ties
-  decided by coin toss use R’s random number generator differently, so
-  results with a given
-  [`set.seed()`](https://rdrr.io/r/base/Random.html) differ from
-  previous versions.
+  tiebreaking procedure” when many teams are tied for draft picks.
 - [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
   follows the NFL tiebreaking rules more closely: only one team advances
   per tiebreaking step in division ties, the remaining teams restart at
@@ -98,16 +120,22 @@
 - [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
   ignores `playoff_seeds` if `ranks = "DRAFT"` because draft ranks need
   all conference ranks.
-- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
-  returns `NA` division, conference and draft ranks for a season until
-  every team has played a game.
-- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
-  errors on team abbreviations other than the 32 current ones
-  (e.g. `"STL"`, `"SD"`, `"OAK"`, `"LAR"`). Use
-  [`nflreadr::clean_team_abbrs()`](https://nflreadr.nflverse.com/reference/clean_team_abbrs.html)
-  to convert old abbreviations.
-- [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
-  errors if `tiebreaker_depth = "POINTS"` but `games` has no scores.
+- [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md)
+  uses a home field adjustment of 45 elo points instead of 20, which
+  reflects roughly 1.8 actual points of home field advantage.
+  ([\#65](https://github.com/nflverse/nflseedR/issues/65))
+- [`nflseedR_compute_results()`](https://nflseedr.com/reference/nflseedR_compute_results.md)
+  and
+  [`cpp_compute_results()`](https://nflseedr.com/reference/cpp_compute_results.md)
+  add the columns `away_elo` and `home_elo` to `games`, the elo ratings
+  of both teams going into each game.
+  [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
+  therefore returns them in its `games` table.
+- [`simulate_nfl()`](https://nflseedr.com/reference/simulate_nfl.md)
+  splits the simulations into 4 rounds by default (`sims_per_round`)
+  instead of a number of rounds based on
+  [`future::availableCores()`](https://parallelly.futureverse.org/reference/availableCores.html),
+  which is deprecated.
 
 ## nflseedR 2.0.2
 

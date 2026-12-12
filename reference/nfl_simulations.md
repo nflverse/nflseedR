@@ -305,20 +305,20 @@ sim <- nflseedR::nfl_simulations(
 #>   documentation for further information.
 #> ℹ Will go on sequentially...
 #> This message is displayed once every 8 hours.
-#> ℹ 11:45:33 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
-#> ℹ 11:45:33 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 15:37:19 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
+#> ℹ 15:37:20 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 11:45:33 | Compute standings
-#> ℹ 11:45:33 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 11:45:33 | Compute Draft Order
-#> ℹ 11:45:33 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 15:37:20 | Compute standings
+#> ℹ 15:37:20 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 15:37:20 | Compute Draft Order
+#> ℹ 15:37:20 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 11:45:33 | Compute standings
-#> ℹ 11:45:33 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 11:45:33 | Compute Draft Order
-#> ℹ 11:45:33 | Combine simulation data
-#> ℹ 11:45:33 | Aggregate across simulations
-#> ℹ 11:45:33 | DONE!
+#> ℹ 15:37:20 | Compute standings
+#> ℹ 15:37:20 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 15:37:20 | Compute Draft Order
+#> ℹ 15:37:20 | Combine simulation data
+#> ℹ 15:37:20 | Aggregate across simulations
+#> ℹ 15:37:20 | DONE!
 
 # Overview output
 str(sim, max.level = 3)
@@ -397,8 +397,8 @@ str(sim, max.level = 3)
 #>   ..$ return_games    : logi TRUE
 #>   ..$ verbosity       : chr "MIN"
 #>   ..$ nflseedR_version:Classes 'package_version', 'numeric_version'  hidden list of 1
-#>   .. ..$ : int [1:4] 2 0 2 9007
-#>   ..$ finished_at     : POSIXct[1:1], format: "2026-11-16 11:45:33"
+#>   .. ..$ : int [1:3] 2 1 0
+#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-12 15:37:20"
 #>  - attr(*, "class")= chr "nflseedR_simulation"
 # }
 ```

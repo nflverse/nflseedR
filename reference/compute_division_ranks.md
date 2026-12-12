@@ -1,6 +1,10 @@
 # Compute NFL Division Rankings using Game Results
 
-Compute NFL Division Rankings using Game Results
+**\[deprecated\]**
+
+`compute_division_ranks()` was deprecated in nflseedR 2.1.0. Please use
+[`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+instead.
 
 ## Usage
 
@@ -139,18 +143,18 @@ old <- options(list(digits = 3, tibble.print_min = 64))
 library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
-nflseedR::load_sharpe_games() |>
+nflreadr::load_schedules() |>
   dplyr::filter(season %in% 2019:2020) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result) |>
   nflseedR::compute_division_ranks() |>
   purrr::pluck("standings")
 })
-#> ℹ 11:45:28 | Calculating team data
-#> ℹ 11:45:28 | Calculating head to head
-#> ℹ 11:45:28 | Calculating division rank #1
-#> ℹ 11:45:28 | Calculating division rank #2
-#> ℹ 11:45:28 | Calculating division rank #3
-#> ℹ 11:45:28 | Calculating division rank #4
+#> ℹ 15:37:16 | Calculating team data
+#> ℹ 15:37:16 | Calculating head to head
+#> ℹ 15:37:16 | Calculating division rank #1
+#> ℹ 15:37:16 | Calculating division rank #2
+#> ℹ 15:37:16 | Calculating division rank #3
+#> ℹ 15:37:16 | Calculating division rank #4
 #> # A tibble: 64 × 16
 #>      sim conf  division team  games  wins true_wins losses  ties win_pct div_pct
 #>    <int> <chr> <chr>    <chr> <int> <dbl>     <int>  <int> <int>   <dbl>   <dbl>

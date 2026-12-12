@@ -1,6 +1,10 @@
 # Compute NFL Playoff Seedings using Game Results and Divisional Rankings
 
-Compute NFL Playoff Seedings using Game Results and Divisional Rankings
+**\[deprecated\]**
+
+`compute_conference_seeds()` was deprecated in nflseedR 2.1.0. Please
+use [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+instead.
 
 ## Usage
 
@@ -89,28 +93,30 @@ old <- options(list(digits = 3, tibble.print_min = 64))
 library(dplyr, warn.conflicts = FALSE)
 
 try({#to avoid CRAN test problems
-s <- nflseedR::load_sharpe_games() |>
+s <- nflreadr::load_schedules() |>
   dplyr::filter(season %in% 2019:2020) |>
   dplyr::select(sim = season, game_type, week, away_team, home_team, result) |>
   nflseedR::compute_division_ranks()
   nflseedR::compute_conference_seeds(s, h2h = s$h2h) |>
   purrr::pluck("standings")
 })
-#> Warning: `load_sharpe_games()` was deprecated in nflseedR 2.0.0.
-#> ℹ Please use `nflreadr::load_schedules()` instead.
-#> ℹ 11:45:26 | Calculating team data
-#> ℹ 11:45:26 | Calculating head to head
-#> ℹ 11:45:26 | Calculating division rank #1
-#> ℹ 11:45:26 | Calculating division rank #2
-#> ℹ 11:45:27 | Calculating division rank #3
-#> ℹ 11:45:27 | Calculating division rank #4
-#> ℹ 11:45:27 | Calculating seed #1
-#> ℹ 11:45:27 | Calculating seed #2
-#> ℹ 11:45:27 | Calculating seed #3
-#> ℹ 11:45:27 | Calculating seed #4
-#> ℹ 11:45:27 | Calculating seed #5
-#> ℹ 11:45:27 | Calculating seed #6
-#> ℹ 11:45:27 | Calculating seed #7
+#> Warning: `compute_division_ranks()` was deprecated in nflseedR 2.1.0.
+#> ℹ Please use `nfl_standings()` instead.
+#> ℹ 15:37:14 | Calculating team data
+#> ℹ 15:37:14 | Calculating head to head
+#> ℹ 15:37:14 | Calculating division rank #1
+#> ℹ 15:37:14 | Calculating division rank #2
+#> ℹ 15:37:14 | Calculating division rank #3
+#> ℹ 15:37:14 | Calculating division rank #4
+#> Warning: `compute_conference_seeds()` was deprecated in nflseedR 2.1.0.
+#> ℹ Please use `nfl_standings()` instead.
+#> ℹ 15:37:14 | Calculating seed #1
+#> ℹ 15:37:15 | Calculating seed #2
+#> ℹ 15:37:15 | Calculating seed #3
+#> ℹ 15:37:15 | Calculating seed #4
+#> ℹ 15:37:15 | Calculating seed #5
+#> ℹ 15:37:15 | Calculating seed #6
+#> ℹ 15:37:15 | Calculating seed #7
 #> # A tibble: 64 × 17
 #>      sim conf  division team  games  wins true_wins losses  ties win_pct div_pct
 #>    <int> <chr> <chr>    <chr> <int> <dbl>     <int>  <int> <int>   <dbl>   <dbl>

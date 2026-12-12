@@ -100,14 +100,15 @@ Various helper functions.
 Seeding and simulation functionality of the nflseedR 1.x series.
 
 - [`compute_conference_seeds()`](https://nflseedr.com/reference/compute_conference_seeds.md)
-  : Compute NFL Playoff Seedings using Game Results and Divisional
-  Rankings
+  **\[deprecated\]** : Compute NFL Playoff Seedings using Game Results
+  and Divisional Rankings
 - [`compute_division_ranks()`](https://nflseedr.com/reference/compute_division_ranks.md)
-  : Compute NFL Division Rankings using Game Results
+  **\[deprecated\]** : Compute NFL Division Rankings using Game Results
 - [`compute_draft_order()`](https://nflseedr.com/reference/compute_draft_order.md)
-  : Compute NFL Draft Order using Game Results and Divisional Rankings
-- [`simulate_nfl()`](https://nflseedr.com/reference/simulate_nfl.md) :
-  Simulate an NFL Season
+  **\[deprecated\]** : Compute NFL Draft Order using Game Results and
+  Divisional Rankings
+- [`simulate_nfl()`](https://nflseedr.com/reference/simulate_nfl.md)
+  **\[deprecated\]** : Simulate an NFL Season
 
 ## Simulation Output Dictionaries
 

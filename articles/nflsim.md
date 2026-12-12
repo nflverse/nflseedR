@@ -27,33 +27,16 @@ sims <- simulate_nfl(
   fresh_season = TRUE,
   simulations = 100
 )
-#> Warning in warn_future_reexport_deprecation("availableCores"):
-#> future::availableCores() is deprecated. Please use the identical
-#> parallelly::availableCores() instead [base::tryCatch() -> tryCatchList() ->
-#> tryCatchOne() -> doTryCatch() -> tryCatchList() -> tryCatchOne() ->
-#> doTryCatch() -> base::withCallingHandlers() -> base::saveRDS() ->
-#> base::do.call() -> base::(function (what, args, quote = FALSE, envir =
-#> parent.frame()) { if (!is.list(args)) stop("second argument must be a list") if
-#> (quote) args <- lapply(args, enquote) .Internal(do.call(what, args, envir))
-#> })() -> (function (..., seed = NULL) { if (!is.null(seed)) { set.seed(seed) if
-#> (requireNamespace("htmlwidgets", quietly = TRUE)) {
-#> htmlwidgets::setWidgetIdSeed(seed) } } options(knitr.graphics.rel_path = FALSE)
-#> rmarkdown::render(envir = globalenv(), ...) })() -> rmarkdown::render() ->
-#> knitr::knit() -> knitr::process_file() -> xfun:::handle_error() ->
-#> knitr::with_options() -> base::withCallingHandlers() -> knitr::process_group()
-#> -> knitr::call_block() -> knitr::block_exec() -> knitr::eng_r() ->
-#> knitr::in_input_dir() -> knitr::in_dir() -> knitr::evaluate() ->
-#> evaluate::evaluate() -> base::withRestarts() -> withRestartList() ->
-#> withOneRestart() -> doWithOneRestart() -> withRestartList() -> withOneRestart()
-#> -> doWithOneRestart() -> evaluate::with_handlers() -> base::eval() -> eval() ->
-#> base::withCallingHandlers() -> base::withVisible() -> base::eval() -> eval() ->
-#> nflseedR::simulate_nfl() -> nflseedR::is_single_digit_numeric() ->
-#> future::availableCores()]
-#> ℹ 11:48:36 | Loading games data
-#> ℹ 11:48:37 | Beginning simulation of 100 seasons in 1 round
-#> ℹ 11:48:48 | Combining simulation data
-#> ℹ 11:48:48 | Aggregating across simulations
-#> ℹ 11:48:48 | DONE!
+#> Warning: `simulate_nfl()` was deprecated in nflseedR 2.1.0.
+#> ℹ Please use `nfl_simulations()` instead.
+#> This warning is displayed once per session.
+#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+#> generated.
+#> ℹ 15:37:42 | Loading games data
+#> ℹ 15:37:42 | Beginning simulation of 100 seasons in 1 round
+#> ℹ 15:37:53 | Combining simulation data
+#> ℹ 15:37:53 | Aggregating across simulations
+#> ℹ 15:37:53 | DONE!
 ```
 
 The output contains a lot of pre-aggregated information, as well as the
@@ -189,11 +172,11 @@ sims2 <- simulate_nfl(
   fresh_season = TRUE,
   simulations = 100
 )
-#> ℹ 11:48:49 | Loading games data
-#> ℹ 11:48:49 | Beginning simulation of 100 seasons in 1 round
-#> ℹ 11:48:59 | Combining simulation data
-#> ℹ 11:48:59 | Aggregating across simulations
-#> ℹ 11:48:59 | DONE!
+#> ℹ 15:37:53 | Loading games data
+#> ℹ 15:37:53 | Beginning simulation of 100 seasons in 1 round
+#> ℹ 15:38:02 | Combining simulation data
+#> ℹ 15:38:02 | Aggregating across simulations
+#> ℹ 15:38:02 | DONE!
 
 sims2$overall |> dplyr::arrange(team) |> utils::head() |> knitr::kable()
 ```
@@ -301,11 +284,11 @@ sims3 <- simulate_nfl(
   best = "CHI", 
   worst = "GB"
 )
-#> ℹ 11:48:59 | Loading games data
-#> ℹ 11:48:59 | Beginning simulation of 100 seasons in 1 round
-#> ℹ 11:49:09 | Combining simulation data
-#> ℹ 11:49:09 | Aggregating across simulations
-#> ℹ 11:49:09 | DONE!
+#> ℹ 15:38:02 | Loading games data
+#> ℹ 15:38:02 | Beginning simulation of 100 seasons in 1 round
+#> ℹ 15:38:09 | Combining simulation data
+#> ℹ 15:38:09 | Aggregating across simulations
+#> ℹ 15:38:09 | DONE!
 ```
 
 Now let nflseedR summarize the simulation for you by using
@@ -509,9 +492,9 @@ test <- simulate_nfl(
   fresh_season = TRUE,
   test_week = 3
 )
-#> ℹ 11:49:10 | Loading games data
-#> ℹ 11:49:10 | Beginning simulation of 1000 seasons in 1 round
-#> ℹ 11:49:12 | Aborting and returning your `process_games` function's results
+#> ℹ 15:38:11 | Loading games data
+#> ℹ 15:38:11 | Beginning simulation of 1000 seasons in 1 round
+#> ℹ 15:38:13 | Aborting and returning your `process_games` function's results
 #> from Week 3
 ```
 
@@ -528,12 +511,12 @@ test$teams |>
 
 | sim | team | conf | division  | sdiv |  elo |
 |----:|:-----|:-----|:----------|:-----|-----:|
-|   1 | CHI  | NFC  | NFC North | NFCN | 1498 |
-|   2 | CHI  | NFC  | NFC North | NFCN | 1498 |
-|   3 | CHI  | NFC  | NFC North | NFCN | 1482 |
-|   4 | CHI  | NFC  | NFC North | NFCN | 1464 |
-|   5 | CHI  | NFC  | NFC North | NFCN | 1447 |
-|   6 | CHI  | NFC  | NFC North | NFCN | 1496 |
+|   1 | CHI  | NFC  | NFC North | NFCN | 1456 |
+|   2 | CHI  | NFC  | NFC North | NFCN | 1514 |
+|   3 | CHI  | NFC  | NFC North | NFCN | 1485 |
+|   4 | CHI  | NFC  | NFC North | NFCN | 1508 |
+|   5 | CHI  | NFC  | NFC North | NFCN | 1423 |
+|   6 | CHI  | NFC  | NFC North | NFCN | 1485 |
 
 You can see that different simulations have different Elo results for
 the Bears, as the simulated seasons had different results for the games,
@@ -547,13 +530,13 @@ test$games |>
   filter(sim == 1) |>
   filter(away_team == "CHI" | home_team == "CHI")
 #> ── nflverse games and schedules ────────────────────────────────────────────────
-#> ℹ Data updated: 2026-11-16 11:49:10 UTC
+#> ℹ Data updated: 2026-12-12 15:38:11 UTC
 #> # A tibble: 16 × 9
 #>      sim game_type  week away_team home_team away_rest home_rest location result
 #>    <dbl> <chr>     <int> <chr>     <chr>         <int>     <int> <chr>     <int>
-#>  1     1 REG           1 CHI       DET               7         7 Home         13
-#>  2     1 REG           2 NYG       CHI               6         7 Home         18
-#>  3     1 REG           3 CHI       ATL               7         7 Home         -1
+#>  1     1 REG           1 CHI       DET               7         7 Home         38
+#>  2     1 REG           2 NYG       CHI               6         7 Home         26
+#>  3     1 REG           3 CHI       ATL               7         7 Home         18
 #>  4     1 REG           4 IND       CHI               7         7 Home         NA
 #>  5     1 REG           5 TB        CHI               4         4 Home         NA
 #>  6     1 REG           6 CHI       CAR              10         7 Home         NA

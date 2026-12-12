@@ -20,6 +20,10 @@ summary(object, ...)
 
   additional arguments passed on to the methods (currently not used).
 
+## Value
+
+A gt table (an object of class `gt_tbl`) summarizing the simulation.
+
 ## Output of below example
 
 ![](figures/summary_tbl.png)
@@ -33,22 +37,30 @@ library(nflseedR)
 # internal parallelization requires a L'Ecuyer-CMRG random number generator
 set.seed(19980310, kind = "L'Ecuyer-CMRG")
 
-# Simulate the season 20 times in 1 round
-sim <- nflseedR::simulate_nfl(
-  nfl_season = 2021,
-  fresh_season = TRUE,
-  simulations = 20
+# Simulate the example season 20 times in 2 chunks
+sim <- nflseedR::nfl_simulations(
+  games = nflseedR::sims_games_example,
+  simulations = 20,
+  chunks = 2
 )
-#> Warning: future::availableCores() is deprecated. Please use the identical parallelly::availableCores() instead [pkgdown::build_site_github_pages() -> pkgdown::build_site() -> pkgdown::build_site_local() -> pkgdown::build_reference() -> pkgdown::unwrap_purrr_error() -> base::withCallingHandlers() -> purrr::map() -> purrr::map_() -> purrr::with_indexed_errors() -> base::withCallingHandlers() -> purrr::call_with_cleanup() -> pkgdown::.f() -> base::withCallingHandlers() -> pkgdown::data_reference_topic() -> pkgdown::run_examples() -> pkgdown::highlight_examples() -> downlit::evaluate_and_highlight() -> evaluate::evaluate() -> base::withRestarts() -> withRestartList() -> withOneRestart() -> doWithOneRestart() -> withRestartList() -> withOneRestart() -> doWithOneRestart() -> evaluate::with_handlers() -> base::eval() -> eval() -> base::withCallingHandlers() -> base::withVisible() -> base::eval() -> eval() -> nflseedR::simulate_nfl() -> nflseedR::is_single_digit_numeric() -> future::availableCores()]
-#> ℹ 11:45:46 | Loading games data
-#> ℹ 11:45:46 | Beginning simulation of 20 seasons in 1 round
-#> ℹ 11:45:52 | Combining simulation data
-#> ℹ 11:45:52 | Aggregating across simulations
-#> ℹ 11:45:52 | DONE!
+#> ℹ 15:37:30 | Start simulation of 20 seasons in 2 chunks with a chunk size of 10.
+#> ℹ 15:37:30 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> …, "17", and "18"
+#> ℹ 15:37:30 | Compute standings
+#> ℹ 15:37:30 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 15:37:30 | Compute Draft Order
+#> ℹ 15:37:30 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> …, "17", and "18"
+#> ℹ 15:37:30 | Compute standings
+#> ℹ 15:37:30 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 15:37:30 | Compute Draft Order
+#> ℹ 15:37:30 | Combine simulation data
+#> ℹ 15:37:30 | Aggregate across simulations
+#> ℹ 15:37:30 | DONE!
 
 # Create Summary Tables
 tbl <- summary(sim)
 
-# The output of tbl is given in the above image.
+# A table like tbl is shown in the above image.
 # }
 ```
