@@ -1,6 +1,10 @@
 // R interface of the standings engine. This is the only engine file that
 // includes R or cpp11 headers.
 #include <R_ext/Random.h>
+// Rmath otherwise defines macros like `pf` (to `Rf_pf`), which rename
+// members of engine types (StandingsRows::pf) in this file only and break
+// the One Definition Rule (gcc -Wodr with LTO)
+#define R_NO_REMAP_RMATH
 #include <Rmath.h>
 
 #include <algorithm>

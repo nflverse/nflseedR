@@ -17,17 +17,19 @@
 #' @return A character vector
 #' @export
 #'
-#' @examples
+#' @examplesIf rlang::is_installed("scales")
 #' x <- c(0, 0.004, 0.009, 0.011, 0.9, 0.98, 0.994,
 #'        .995, .9989, .999, .9991, .99999999)
 #' fmt <- fmt_pct_special(x)
 #' data.frame(x = x, fmt = fmt)
-fmt_pct_special <- function(x){
-  if(!is.vector(x = x, mode = "numeric")){
+fmt_pct_special <- function(x) {
+  if (!is.vector(x = x, mode = "numeric")) {
     cli::cli_abort("Argument {.arg x} has to be a numeric vector")
   }
-  if(any(!x[!is.na(x)] %inrange% list(0L,1L))){
-    cli::cli_abort("One or more values in {.arg x} are outside the range between 0 and 1")
+  if (any(!x[!is.na(x)] %inrange% list(0L, 1L))) {
+    cli::cli_abort(
+      "One or more values in {.arg x} are outside the range between 0 and 1"
+    )
   }
   rlang::check_installed("scales", "to format numerical strings.")
   # allocate prefix and accuracy vectors
@@ -60,11 +62,11 @@ fmt_pct_special <- function(x){
   )
 }
 
-gt_fmt_pct_special <- function(gt, columns, ...){
+gt_fmt_pct_special <- function(gt, columns, ...) {
   gt::text_transform(
     gt,
     locations = gt::cells_body(columns = {{ columns }}),
-    fn = function(x){
+    fn = function(x) {
       # avoid "NAs introduced by coercion" warning
       x[x == "NA"] <- NA_character_
       x <- as.double(x)

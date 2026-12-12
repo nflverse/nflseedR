@@ -25,6 +25,7 @@ nflseedR simulation summary data frame.
 }
 
 \examples{
+\dontshow{if (rlang::is_installed(c("gt (>= 0.9.0)", "scales (>= 1.2.0)", "nflplotR (>= 1.2.0)"))) withAutoprint(\{ # examplesIf}
 \donttest{
 library(nflseedR)
 # set seed for recreation,
@@ -43,4 +44,5 @@ tbl <- summary(sim)
 
 # The output of tbl is given in the above image.
 }
+\dontshow{\}) # examplesIf}
 }

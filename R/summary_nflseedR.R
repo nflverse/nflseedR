@@ -8,7 +8,7 @@
 #'   simulation.
 #' @section Output of below example:
 #' \if{html}{\figure{summary_tbl.png}{options: style="width: 75\%;"}}
-#' @examples
+#' @examplesIf rlang::is_installed(c("gt (>= 0.9.0)", "scales (>= 1.2.0)", "nflplotR (>= 1.2.0)"))
 #' \donttest{
 #' library(nflseedR)
 #' # set seed for recreation,
@@ -28,7 +28,7 @@
 #' # The output of tbl is given in the above image.
 #' }
 #' @export
-summary.nflseedR_simulation <- function(object, ...){
+summary.nflseedR_simulation <- function(object, ...) {
   rlang::check_installed(
     c("gt (>= 0.9.0)", "scales (>= 1.2.0)", "nflplotR (>= 1.2.0)"),
     "to compute a summary table."
@@ -52,10 +52,10 @@ summary.nflseedR_simulation <- function(object, ...){
   data[, division := gsub("AFC |NFC ", "", division)]
   data[,
     division := fcase(
-      division == "East", "E A S T",
-      division == "North", "N O R T H",
-      division == "South", "S O U T H",
-      division == "West", "W E S T",
+      division == "East"  , "E A S T"   ,
+      division == "North" , "N O R T H" ,
+      division == "South" , "S O U T H" ,
+      division == "West"  , "W E S T"   ,
       default = NA_character_
     )
   ]
@@ -73,7 +73,7 @@ summary.nflseedR_simulation <- function(object, ...){
   nfc <- data["NFC"][order(division, -wins, -playoff)]
   names(nfc) <- paste0("nfc_", names(nfc))
 
-  tbl <- cbind(afc, nfc)[,c("afc_conf", "nfc_conf") := NULL]
+  tbl <- cbind(afc, nfc)[, c("afc_conf", "nfc_conf") := NULL]
 
   tbl |>
     gt::gt(groupname_col = "afc_division") |>
@@ -121,13 +121,13 @@ summary.nflseedR_simulation <- function(object, ...){
       )
     ) |>
     gt::cols_width(
-      gt::ends_with("playoff") ~  gt::px(60),
-      gt::ends_with("div1") ~     gt::px(60),
-      gt::ends_with("seed1") ~    gt::px(60),
+      gt::ends_with("playoff") ~ gt::px(60),
+      gt::ends_with("div1") ~ gt::px(60),
+      gt::ends_with("seed1") ~ gt::px(60),
       gt::ends_with("won_conf") ~ gt::px(60),
-      gt::ends_with("won_sb") ~   gt::px(60),
-      gt::ends_with("draft1") ~   gt::px(60),
-      gt::ends_with("draft5") ~   gt::px(60)
+      gt::ends_with("won_sb") ~ gt::px(60),
+      gt::ends_with("draft1") ~ gt::px(60),
+      gt::ends_with("draft5") ~ gt::px(60)
     ) |>
     gt::cols_align(
       align = "right",
@@ -147,14 +147,20 @@ summary.nflseedR_simulation <- function(object, ...){
         gt::ends_with("won_conf"),
         gt::ends_with("won_sb")
       ),
-      fn = scales::col_numeric(palette = table_colors_positive, domain = c(0, 1))
+      fn = scales::col_numeric(
+        palette = table_colors_positive,
+        domain = c(0, 1)
+      )
     ) |>
     gt::data_color(
       columns = c(
         gt::ends_with("draft1"),
         gt::ends_with("draft5")
       ),
-      fn = scales::col_numeric(palette = table_colors_negative, domain = c(0, 1))
+      fn = scales::col_numeric(
+        palette = table_colors_negative,
+        domain = c(0, 1)
+      )
     ) |>
     nflplotR::gt_nfl_logos(locations = gt::cells_body(gt::ends_with("team"))) |>
     gt::tab_source_note("nflseedR") |>
@@ -168,7 +174,10 @@ summary.nflseedR_simulation <- function(object, ...){
     ) |>
     nflplotR::gt_nfl_logos(locations = gt::cells_column_spanners()) |>
     gt::tab_style(
-      locations = list(gt::cells_body(nfc_team), gt::cells_column_labels(nfc_team)),
+      locations = list(
+        gt::cells_body(nfc_team),
+        gt::cells_column_labels(nfc_team)
+      ),
       style = gt::cell_borders("left", weight = gt::px(2))
     ) |>
     gt::tab_style(
@@ -193,7 +202,8 @@ summary.nflseedR_simulation <- function(object, ...){
         font = list(
           gt::google_font("Prosto One"),
           gt::default_fonts()
-        ))
+        )
+      )
     ) |>
     gt::tab_style(
       locations = gt::cells_title(groups = "subtitle"),
@@ -202,7 +212,8 @@ summary.nflseedR_simulation <- function(object, ...){
         font = list(
           gt::google_font("Prosto One"),
           gt::default_fonts()
-        ))
+        )
+      )
     ) |>
     gt::tab_style(
       locations = gt::cells_row_groups(),
@@ -224,10 +235,9 @@ summary.nflseedR_simulation <- function(object, ...){
 # Taken from Thomas Mock's package gtExtras to avoid the dependency
 # on a non cran package.
 # https://github.com/jthomasmock/gtExtras/blob/HEAD/R/gt_theme_538.R
-table_theme <- function(gt_object,...) {
-
+table_theme <- function(gt_object, ...) {
   gt_object |>
-    gt::opt_all_caps()  |>
+    gt::opt_all_caps() |>
     gt::opt_table_font(
       font = list(
         gt::google_font("Chivo"),
@@ -237,7 +247,9 @@ table_theme <- function(gt_object,...) {
     ) |>
     gt::tab_style(
       style = gt::cell_borders(
-        sides = "top", color = "black", weight = gt::px(0)
+        sides = "top",
+        color = "black",
+        weight = gt::px(0)
       ),
       locations = gt::cells_column_labels(
         columns = gt::everything()
@@ -245,7 +257,9 @@ table_theme <- function(gt_object,...) {
     ) |>
     gt::tab_style(
       style = gt::cell_borders(
-        sides = "bottom", color = "black", weight = gt::px(1)
+        sides = "bottom",
+        color = "black",
+        weight = gt::px(1)
       ),
       locations = gt::cells_row_groups()
     ) |>
@@ -276,15 +290,31 @@ table_theme <- function(gt_object,...) {
 }
 
 # output of ggsci::rgb_material("light-blue") + "white"
-table_colors_positive <- c("white",
-  "#E0F4FEFF", "#B2E5FCFF", "#80D3F9FF", "#4EC3F7FF", "#28B6F6FF", "#02A9F3FF",
-  "#029AE5FF", "#0187D1FF", "#0177BDFF", "#00579AFF"
+table_colors_positive <- c(
+  "white",
+  "#E0F4FEFF",
+  "#B2E5FCFF",
+  "#80D3F9FF",
+  "#4EC3F7FF",
+  "#28B6F6FF",
+  "#02A9F3FF",
+  "#029AE5FF",
+  "#0187D1FF",
+  "#0177BDFF",
+  "#00579AFF"
 )
 
 # output of ggsci::rgb_material("orange") + "white"
-table_colors_negative <- c("white",
-  "#FFF2DFFF", "#FFDFB2FF", "#FFCC7FFF", "#FFB74CFF", "#FFA626FF", "#FF9800FF",
-  "#FA8C00FF", "#F47B00FF", "#EE6C00FF", "#E55100FF"
+table_colors_negative <- c(
+  "white",
+  "#FFF2DFFF",
+  "#FFDFB2FF",
+  "#FFCC7FFF",
+  "#FFB74CFF",
+  "#FFA626FF",
+  "#FF9800FF",
+  "#FA8C00FF",
+  "#F47B00FF",
+  "#EE6C00FF",
+  "#E55100FF"
 )
-
-

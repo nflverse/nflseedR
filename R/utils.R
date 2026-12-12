@@ -63,13 +63,18 @@ my_rhub_check <- function() {
   cli::cli_rule("Please run the following code")
   cli::cli_code(
     lines = c(
-      "plts <- setdiff(",
-      "  # need to query platforms every time because some may have been",
-      "  # deprecated since the last time",
-      "  rhub::rhub_platforms()$name,",
-      "  # don't run on these platforms",
-      "  c('nosuggests')",
-      ")",
+      "plts <- rhub::rhub_platforms()",
+      "# rhub_platforms() still lists deprecated containers. They aren't",
+      "# updated any more and fail for reasons unrelated to the package.",
+      "# R-hub removes them from the containers folder of r-hub/containers,",
+      "# so keep only containers that are still there.",
+      "maintained <- jsonlite::fromJSON(",
+      "  'https://api.github.com/repos/r-hub/containers/contents/containers'",
+      ")$name",
+      "cnt <- sub('^ghcr.io/r-hub/containers/([^:]+):.*$', '\\\\1', plts$container)",
+      "keep <- plts$type != 'container' | cnt %in% maintained",
+      "# don't run on these platforms",
+      "plts <- setdiff(plts$name[keep], c('nosuggests'))",
       "rhub::rhub_check(platforms = plts)"
     )
   )
