@@ -73,8 +73,9 @@ my_rhub_check <- function() {
       ")$name",
       "cnt <- sub('^ghcr.io/r-hub/containers/([^:]+):.*$', '\\\\1', plts$container)",
       "keep <- plts$type != 'container' | cnt %in% maintained",
-      "# don't run on these platforms",
-      "plts <- setdiff(plts$name[keep], c('nosuggests'))",
+      "# don't run on these platforms (macos is the Intel runner, which",
+      "# hangs in setup-r)",
+      "plts <- setdiff(plts$name[keep], c('nosuggests', 'macos'))",
       "rhub::rhub_check(platforms = plts)"
     )
   )
