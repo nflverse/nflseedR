@@ -32,11 +32,11 @@ sims <- simulate_nfl(
 #> This warning is displayed once per session.
 #> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 #> generated.
-#> ℹ 15:37:42 | Loading games data
-#> ℹ 15:37:42 | Beginning simulation of 100 seasons in 1 round
-#> ℹ 15:37:53 | Combining simulation data
-#> ℹ 15:37:53 | Aggregating across simulations
-#> ℹ 15:37:53 | DONE!
+#> ℹ 15:41:09 | Loading games data
+#> ℹ 15:41:09 | Beginning simulation of 100 seasons in 1 round
+#> ℹ 15:41:20 | Combining simulation data
+#> ℹ 15:41:20 | Aggregating across simulations
+#> ℹ 15:41:20 | DONE!
 ```
 
 The output contains a lot of pre-aggregated information, as well as the
@@ -172,11 +172,11 @@ sims2 <- simulate_nfl(
   fresh_season = TRUE,
   simulations = 100
 )
-#> ℹ 15:37:53 | Loading games data
-#> ℹ 15:37:53 | Beginning simulation of 100 seasons in 1 round
-#> ℹ 15:38:02 | Combining simulation data
-#> ℹ 15:38:02 | Aggregating across simulations
-#> ℹ 15:38:02 | DONE!
+#> ℹ 15:41:21 | Loading games data
+#> ℹ 15:41:21 | Beginning simulation of 100 seasons in 1 round
+#> ℹ 15:41:30 | Combining simulation data
+#> ℹ 15:41:30 | Aggregating across simulations
+#> ℹ 15:41:31 | DONE!
 
 sims2$overall |> dplyr::arrange(team) |> utils::head() |> knitr::kable()
 ```
@@ -284,11 +284,11 @@ sims3 <- simulate_nfl(
   best = "CHI", 
   worst = "GB"
 )
-#> ℹ 15:38:02 | Loading games data
-#> ℹ 15:38:02 | Beginning simulation of 100 seasons in 1 round
-#> ℹ 15:38:09 | Combining simulation data
-#> ℹ 15:38:09 | Aggregating across simulations
-#> ℹ 15:38:09 | DONE!
+#> ℹ 15:41:31 | Loading games data
+#> ℹ 15:41:31 | Beginning simulation of 100 seasons in 1 round
+#> ℹ 15:41:40 | Combining simulation data
+#> ℹ 15:41:40 | Aggregating across simulations
+#> ℹ 15:41:40 | DONE!
 ```
 
 Now let nflseedR summarize the simulation for you by using
@@ -492,9 +492,9 @@ test <- simulate_nfl(
   fresh_season = TRUE,
   test_week = 3
 )
-#> ℹ 15:38:11 | Loading games data
-#> ℹ 15:38:11 | Beginning simulation of 1000 seasons in 1 round
-#> ℹ 15:38:13 | Aborting and returning your `process_games` function's results
+#> ℹ 15:41:42 | Loading games data
+#> ℹ 15:41:42 | Beginning simulation of 1000 seasons in 1 round
+#> ℹ 15:41:44 | Aborting and returning your `process_games` function's results
 #> from Week 3
 ```
 
@@ -530,7 +530,7 @@ test$games |>
   filter(sim == 1) |>
   filter(away_team == "CHI" | home_team == "CHI")
 #> ── nflverse games and schedules ────────────────────────────────────────────────
-#> ℹ Data updated: 2026-12-12 15:38:11 UTC
+#> ℹ Data updated: 2026-12-12 15:41:42 UTC
 #> # A tibble: 16 × 9
 #>      sim game_type  week away_team home_team away_rest home_rest location result
 #>    <dbl> <chr>     <int> <chr>     <chr>         <int>     <int> <chr>     <int>

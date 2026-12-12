@@ -58,7 +58,7 @@ given the games played so far."><meta property="og:image" content="https://nflse
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Compute NFL Clinching and Elimination Status</h1>
-      <small class="dont-index">Source: <a href="https://github.com/nflverse/nflseedR/blob/master/R/clinching_status.R" class="external-link"><code>R/clinching_status.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/nflverse/nflseedR/blob/v2.1.0/R/clinching_status.R" class="external-link"><code>R/clinching_status.R</code></a></small>
       <div class="d-none name"><code>nfl_clinching_status.Rd</code></div>
     </div>
 
@@ -194,8 +194,8 @@ NFL, with and without <code>search</code>.</p>
 <span class="r-in"><span><span class="co"># Status after week 15</span></span></span>
 <span class="r-in"><span><span class="va">games</span><span class="op">$</span><span class="va">result</span><span class="op">[</span><span class="va">games</span><span class="op">$</span><span class="va">week</span> <span class="op">&gt;</span> <span class="fl">15</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span></span>
 <span class="r-in"><span><span class="va">status</span> <span class="op">&lt;-</span> <span class="fu">nflseedR</span><span class="fu">::</span><span class="fu">nfl_clinching_status</span><span class="op">(</span><span class="va">games</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 15:37:18 | Compute clinching status</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 15:37:19 | Compute standings</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 15:40:45 | Compute clinching status</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 15:40:45 | Compute standings</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 3 statuses are <span style="color: #0000BB;">"undecided"</span> (teams with 3 games left). `search = TRUE` might</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   decide them.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   The search helps most with 5 or fewer games left per team.</span>
