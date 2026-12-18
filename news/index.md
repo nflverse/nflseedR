@@ -2,6 +2,8 @@
 
 ## nflseedR 2.1.0
 
+CRAN release: 2026-12-12
+
 This release computes standings with a new C++ engine that is many times
 faster and follows the NFL tiebreaking rules more closely. It also adds
 clinching scenarios and computes regular season schedules.

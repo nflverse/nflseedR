@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/nflverse/nflseedR/blob/v2.1.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/nflverse/nflseedR/blob/master/DESCRIPTION)
 
 Carl S, Sharpe L (2026). *nflseedR: Functions to Efficiently Simulate
 and Evaluate NFL Seasons*. R package version 2.1.0,
