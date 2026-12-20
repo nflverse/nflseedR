@@ -60,7 +60,19 @@ with_reference_seed <- function(seed, code) {
 clinching_status_after <- function(season_id, last_week, status) {
   games <- load_games_2006_2025()[season == season_id]
   games[week > last_week, result := NA]
-  clinching_status_compute(games, status = status, verify = TRUE)
+  ignore_cancelled_games(
+    clinching_status_compute(games, status = status, verify = TRUE)
+  )
+}
+
+# The cancelled BUF-CIN game of 2022 triggers the incomplete season warning
+ignore_cancelled_games <- function(code) {
+  withCallingHandlers(
+    code,
+    nflseedR_warning_incomplete_season = function(w) {
+      invokeRestart("muffleWarning")
+    }
+  )
 }
 
 # The 2026 season after week 9 with results (home - away) of week 10 games,
@@ -95,9 +107,9 @@ clinching_status_weekly_build <- function() {
     g[week > weeks$week[i], result := NA]
     # verify: every clinch or elimination that needed tie proofs is checked
     # against the engine. With the search, as far as it gets.
-    clinching_status_compute(g, search = TRUE, verify = TRUE)[,
-      week := weeks$week[i]
-    ]
+    ignore_cancelled_games(
+      clinching_status_compute(g, search = TRUE, verify = TRUE)
+    )[, week := weeks$week[i]]
   }))
   nfl <- load_nfl_standings_2006_2025()
   final <- nfl[

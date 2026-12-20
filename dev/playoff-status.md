@@ -777,3 +777,10 @@ something.
   bounds (changes what the proofs show, costs time where they are cheap)
   and to incremental updates in `GameSearch` (7% of the time, would make
   `SeasonData` mutable).
+- **P22 Incomplete seasons** (2026-12-20): `nfl_clinching_status()` warns
+  (class `nflseedR_warning_incomplete_season`) if a team of a season
+  doesn't have 6 division games or teams have different numbers of regular
+  season games (played and remaining). The NFL plays every team's last division game in
+  the final week, so removed weeks always show. Cancelled games (P3) also
+  warn, which the maintainer accepts. R only; the JS wrapper in `wasm/` has
+  no warnings.

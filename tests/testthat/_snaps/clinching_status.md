@@ -55,3 +55,14 @@
       ! `games` must be a table of games, not standings.
       i Did you accidentally pass the output of `nfl_standings()`?
 
+# nfl_clinching_status() warns about incomplete seasons
+
+    Code
+      out <- nfl_clinching_status(games[season == 2023 | week < 16], status = "DIV",
+      verbosity = "NONE")
+    Condition
+      Warning in `nfl_clinching_status()`:
+      The regular season of season 2024 looks incomplete: not every team has 6 division games and the same number of games.
+      i To get the status after a given week, set result of the later games to NA instead of removing them.
+      i Ignore this warning if games were cancelled.
+

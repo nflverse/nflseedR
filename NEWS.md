@@ -1,6 +1,7 @@
 # nflseedR (development version)
 
 * `nfl_clinching_status()`, `nfl_simulations()` and `nfl_standings()` give a clear error if `games` is the output of `nfl_standings()`. Before, `nfl_clinching_status()` failed with "$ operator is invalid for atomic vectors".
+* `nfl_clinching_status()` warns if a regular season looks incomplete, i.e. if a team doesn't have 6 division games or teams have different numbers of games. This usually means the remaining games were removed instead of setting their `result` to `NA`. Cancelled games also trigger the warning.
 
 # nflseedR 2.1.0
 

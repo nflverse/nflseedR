@@ -30,7 +30,10 @@ test_that("clinching status follows the final standings once no games are left",
 test_that("clinching status is undecided when only a coin toss decides", {
   # A season of one week has no games left and lots of coin tosses
   games <- load_games_2006_2025()[season == 2023 & week == 1]
-  s <- clinching_status_compute(games)
+  expect_warning(
+    s <- clinching_status_compute(games),
+    class = "nflseedR_warning_incomplete_season"
+  )
   status <- c(s$div_status, s$playoffs_status, s$seed1_status)
   expect_false("alive" %in% status)
   expect_contains(status, c("clinched", "eliminated", "undecided"))
@@ -406,6 +409,22 @@ test_that("nfl_clinching_status() recognizes standings passed as games", {
   )
 })
 
+test_that("nfl_clinching_status() warns about incomplete seasons", {
+  games <- load_games_2006_2025()[season %in% 2023:2024 & game_type == "REG"]
+  expect_snapshot(
+    out <- nfl_clinching_status(
+      games[season == 2023 | week < 16],
+      status = "DIV",
+      verbosity = "NONE"
+    )
+  )
+  # A team without games
+  expect_warning(
+    clinching_status_compute(games[home_team != "BUF" & away_team != "BUF"]),
+    class = "nflseedR_warning_incomplete_season"
+  )
+})
+
 test_that("nfl_clinching_status() reports by verbosity", {
   games <- load_games_2006_2025()[season == 2023]
   expect_silent(nfl_clinching_status(games, verbosity = "NONE"))
@@ -426,7 +445,7 @@ test_that("nfl_clinching_status() reports by verbosity", {
 })
 
 test_that("nfl_clinching_status() returns the current standings with status", {
-  games <- load_games_2006_2025()[season %in% 2022:2023]
+  games <- load_games_2006_2025()[season %in% 2023:2024]
   games[week > 15, result := NA]
   out <- nfl_clinching_status(
     games,
@@ -451,10 +470,10 @@ test_that("nfl_clinching_status() returns the current standings with status", {
 })
 
 test_that("nfl_clinching_status() only returns teams that have played", {
-  games <- load_games_2006_2025()[season %in% 2022:2023]
-  games[season == 2023 | week > 1, result := NA]
+  games <- load_games_2006_2025()[season %in% 2023:2024]
+  games[season == 2024 | week > 1, result := NA]
   out <- nfl_clinching_status(games, verbosity = "NONE")
-  expect_identical(unique(out$season), 2022L)
+  expect_identical(unique(out$season), 2023L)
   expect_setequal(
     out$team,
     games[!is.na(result), c(away_team, home_team)]
@@ -623,7 +642,9 @@ test_that("clinched and eliminated teams hold in random completions", {
       for (last_week in 10:16) {
         g <- games[season == season_id]
         g[week > last_week, result := NA]
-        status <- clinching_status_compute(g, search = TRUE)
+        status <- ignore_cancelled_games(
+          clinching_status_compute(g, search = TRUE)
+        )
         decided <- data.table::melt(
           status[, list(
             team,
