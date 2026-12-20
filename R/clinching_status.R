@@ -233,13 +233,16 @@ clinching_status_compute <- function(
   call = rlang::caller_env()
 ) {
   status <- rlang::arg_match(status, multiple = TRUE, error_call = call)
+  check_games_not_standings(games, call = call)
   # A plain data.table copy: tibbles keep their class through setDT(), and
   # the user's table stays as it is
   games <- as.data.table(games)
   # Playoff games that aren't played yet don't matter (and their teams may
-  # be unknown). `$` because the columns are only validated below: a missing
-  # column gives zero rows here and the validation error below
-  games <- games[!(games$game_type != "REG" & is.na(games$result))]
+  # be unknown). `[[` because the columns are only validated below: a missing
+  # column gives zero rows here and the validation error below. Outside of
+  # `[` so that `games` can't mean a column of that name.
+  keep <- !(games[["game_type"]] != "REG" & is.na(games[["result"]]))
+  games <- games[keep]
   games <- standings_validate_games(
     games,
     allow_missing_results = TRUE,

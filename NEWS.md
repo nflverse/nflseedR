@@ -1,3 +1,7 @@
+# nflseedR (development version)
+
+* `nfl_clinching_status()`, `nfl_simulations()` and `nfl_standings()` give a clear error if `games` is the output of `nfl_standings()`. Before, `nfl_clinching_status()` failed with "$ operator is invalid for atomic vectors".
+
 # nflseedR 2.1.0
 
 This release computes standings with a new C++ engine that is many times faster and follows the NFL tiebreaking rules more closely. It also adds clinching scenarios and computes regular season schedules.

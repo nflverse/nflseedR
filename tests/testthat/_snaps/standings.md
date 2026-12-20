@@ -1,3 +1,12 @@
+# nfl_standings() recognizes standings passed as games
+
+    Code
+      nfl_standings(standings, verbosity = "NONE")
+    Condition
+      Error in `nfl_standings()`:
+      ! `games` must be a table of games, not standings.
+      i Did you accidentally pass the output of `nfl_standings()`?
+
 # nfl_standings() checks its input
 
     Code

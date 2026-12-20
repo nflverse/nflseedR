@@ -123,7 +123,8 @@ sims_encode_played_games <- function(games, sims) {
   encoded
 }
 
-sims_validate_games <- function(games){
+sims_validate_games <- function(games, call = rlang::caller_env()){
+  check_games_not_standings(games, call = call)
   setDT(games)
 
   # Check required columns --------------------------------------------------
