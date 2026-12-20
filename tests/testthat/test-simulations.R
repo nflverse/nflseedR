@@ -64,6 +64,14 @@ test_that("simulations check return_games", {
   )
 })
 
+test_that("simulations recognize standings passed as games", {
+  standings <- nfl_standings(
+    load_games_2006_2025()[season == 2023],
+    verbosity = "NONE"
+  )
+  expect_snapshot(nfl_simulations(standings), error = TRUE)
+})
+
 test_that("simulations results with many tiebreakers are stable", {
   if (!is_sequential()) future::plan(future::sequential)
   games <- data.table::as.data.table(nflseedR::sims_games_example)

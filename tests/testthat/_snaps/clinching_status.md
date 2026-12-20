@@ -37,3 +37,21 @@
       Error in `nfl_clinching_status()`:
       ! `verbosity` must be one of "MIN", "MAX", or "NONE", not "ALL".
 
+# nfl_clinching_status() recognizes standings passed as games
+
+    Code
+      nfl_clinching_status(standings, verbosity = "NONE")
+    Condition
+      Error in `nfl_clinching_status()`:
+      ! `games` must be a table of games, not standings.
+      i Did you accidentally pass the output of `nfl_standings()`?
+
+---
+
+    Code
+      nfl_clinching_status(tibble::as_tibble(standings), verbosity = "NONE")
+    Condition
+      Error in `nfl_clinching_status()`:
+      ! `games` must be a table of games, not standings.
+      i Did you accidentally pass the output of `nfl_standings()`?
+

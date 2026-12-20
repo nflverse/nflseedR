@@ -257,6 +257,11 @@ test_that("large draft ties get valid draft ranks", {
   expect_identical(sort(standings$draft_rank), 1:32)
 })
 
+test_that("nfl_standings() recognizes standings passed as games", {
+  standings <- load_nfl_standings_2006_2025()[season == 2023]
+  expect_snapshot(nfl_standings(standings, verbosity = "NONE"), error = TRUE)
+})
+
 test_that("nfl_standings() checks its input", {
   games <- load_deep_tiebreaker_games()[sim == 1L]
   games[1L, away_team := "OAK"]

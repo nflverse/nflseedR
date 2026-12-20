@@ -6,6 +6,15 @@
       Error in `nflseedR::nfl_simulations()`:
       ! The `return_games` argument must be `TRUE` or `FALSE`!
 
+# simulations recognize standings passed as games
+
+    Code
+      nfl_simulations(standings)
+    Condition
+      Error in `nfl_simulations()`:
+      ! `games` must be a table of games, not standings.
+      i Did you accidentally pass the output of `nfl_standings()`?
+
 # simulations check teams and playoff seeds before simulating
 
     Code

@@ -391,6 +391,21 @@ test_that("nfl_clinching_status() checks its arguments", {
   })
 })
 
+test_that("nfl_clinching_status() recognizes standings passed as games", {
+  standings <- nfl_standings(
+    load_games_2006_2025()[season == 2023],
+    verbosity = "NONE"
+  )
+  expect_snapshot(
+    nfl_clinching_status(standings, verbosity = "NONE"),
+    error = TRUE
+  )
+  expect_snapshot(
+    nfl_clinching_status(tibble::as_tibble(standings), verbosity = "NONE"),
+    error = TRUE
+  )
+})
+
 test_that("nfl_clinching_status() reports by verbosity", {
   games <- load_games_2006_2025()[season == 2023]
   expect_silent(nfl_clinching_status(games, verbosity = "NONE"))

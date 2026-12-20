@@ -5,6 +5,7 @@ standings_validate_games <- function(
   allow_missing_results = FALSE,
   call = rlang::caller_env()
 ) {
+  check_games_not_standings(games, call = call)
   if (!is.data.table(games)) {
     setDT(games)
   }
@@ -52,6 +53,33 @@ standings_validate_games <- function(
   }
 
   games
+}
+
+# Standings (from nfl_standings(), nfl_clinching_status() or the standings of
+# nfl_simulations()) passed as games. Recognized by their columns because
+# they carry no class: one row per team, no game columns.
+check_games_not_standings <- function(
+  games,
+  arg = rlang::caller_arg(games),
+  call = rlang::caller_env()
+) {
+  if (!is.data.frame(games)) {
+    return(invisible())
+  }
+  nms <- colnames(games)
+  if (
+    all(c("team", "wins", "losses", "ties") %chin% nms) &&
+      !any(c("away_team", "home_team") %chin% nms)
+  ) {
+    cli::cli_abort(
+      c(
+        "{.arg {arg}} must be a table of games, not standings.",
+        "i" = "Did you accidentally pass the output of {.fn nfl_standings}?"
+      ),
+      call = call
+    )
+  }
+  invisible()
 }
 
 # D9 in dev/cpp-standings-engine.md: only the 32 current teams. Simulations
