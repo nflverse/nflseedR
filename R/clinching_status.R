@@ -176,6 +176,44 @@ clinching_status_search_hint <- function(status_table) {
   ))
 }
 
+# P22: a warning if a regular season looks cut short, e.g. after removing the
+# remaining weeks instead of setting their results to NA. The NFL plays the
+# last division game of every team in the final week, so a team without 6
+# division games, or teams with different numbers of games, mean missing
+# games. Cancelled games also trigger it.
+clinching_status_check_schedule <- function(games, league, call) {
+  reg <- games[games[["game_type"]] == "REG"]
+  div <- league$division[chmatch(reg$away_team, league$team)]
+  per_team <- data.table(
+    sim = rep(reg$sim, 2L),
+    team = c(reg$away_team, reg$home_team),
+    div_game = rep(
+      div == league$division[chmatch(reg$home_team, league$team)],
+      2L
+    )
+  )[, list(n = .N, n_div = sum(div_game)), by = c("sim", "team")]
+  # Fewer than 32 rows: a team without games
+  bad <- per_team[,
+    list(bad = .N < nrow(league) || any(n_div != 6L) || uniqueN(n) > 1L),
+    by = "sim"
+  ][(bad)]$sim
+  if (length(bad) == 0L) {
+    return(invisible())
+  }
+  id <- if (isTRUE(attr(games, "uses_season"))) "season" else "sim"
+  cli::cli_warn(
+    c(
+      "The regular season of {id} {.val {bad}} looks incomplete: not every \\
+      team has 6 division games and the same number of games.",
+      "i" = "To get the status after a given week, set {.field result} of \\
+      the later games to {.val {NA}} instead of removing them.",
+      "i" = "Ignore this warning if games were cancelled."
+    ),
+    class = "nflseedR_warning_incomplete_season",
+    call = call
+  )
+}
+
 # Current standings (nfl_standings() of the played games) with the columns
 # `games_left` and the status columns of `status_table` added. Only teams
 # that have played a game have a row.
@@ -249,6 +287,7 @@ clinching_status_compute <- function(
     call = call
   )
   league <- standings_league()
+  clinching_status_check_schedule(games, league, call = call)
   sims <- sort(unique(games$sim))
   played <- !is.na(games$result)
   # Cancelled games are already removed (P3), so every regular season game
