@@ -305,20 +305,20 @@ sim <- nflseedR::nfl_simulations(
 #>   documentation for further information.
 #> ℹ Will go on sequentially...
 #> This message is displayed once every 8 hours.
-#> ℹ 16:10:18 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
-#> ℹ 16:10:18 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 07:31:15 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
+#> ℹ 07:31:15 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 16:10:18 | Compute standings
-#> ℹ 16:10:18 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 16:10:18 | Compute Draft Order
-#> ℹ 16:10:18 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 07:31:15 | Compute standings
+#> ℹ 07:31:15 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 07:31:15 | Compute Draft Order
+#> ℹ 07:31:15 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 16:10:18 | Compute standings
-#> ℹ 16:10:18 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 16:10:18 | Compute Draft Order
-#> ℹ 16:10:18 | Combine simulation data
-#> ℹ 16:10:18 | Aggregate across simulations
-#> ℹ 16:10:18 | DONE!
+#> ℹ 07:31:15 | Compute standings
+#> ℹ 07:31:15 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 07:31:15 | Compute Draft Order
+#> ℹ 07:31:15 | Combine simulation data
+#> ℹ 07:31:15 | Aggregate across simulations
+#> ℹ 07:31:15 | DONE!
 
 # Overview output
 str(sim, max.level = 3)
@@ -398,7 +398,7 @@ str(sim, max.level = 3)
 #>   ..$ verbosity       : chr "MIN"
 #>   ..$ nflseedR_version:Classes 'package_version', 'numeric_version'  hidden list of 1
 #>   .. ..$ : int [1:3] 2 1 0
-#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-18 16:10:18"
+#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-21 07:31:15"
 #>  - attr(*, "class")= chr "nflseedR_simulation"
 # }
 ```

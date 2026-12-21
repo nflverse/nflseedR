@@ -41,6 +41,13 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="nflseedr-development-version">nflseedR (development version)<a class="anchor" aria-label="anchor" href="#nflseedr-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code>, <code><a href="../reference/nfl_simulations.html">nfl_simulations()</a></code> and <code><a href="../reference/nfl_standings.html">nfl_standings()</a></code> give a clear error if <code>games</code> is the output of <code><a href="../reference/nfl_standings.html">nfl_standings()</a></code>. Before, <code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code> failed with “$ operator is invalid for atomic vectors”.</li>
+<li>
+<code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code> warns if a regular season looks incomplete, i.e. if a team doesn’t have 6 division games or teams have different numbers of games. This usually means the remaining games were removed instead of setting their <code>result</code> to <code>NA</code>. Cancelled games also trigger the warning.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="nflseedr-210">nflseedR 2.1.0<a class="anchor" aria-label="anchor" href="#nflseedr-210"></a></h2><p class="text-muted">CRAN release: 2026-12-12</p>
 <p>This release computes standings with a new C++ engine that is many times faster and follows the NFL tiebreaking rules more closely. It also adds clinching scenarios and computes regular season schedules.</p>
 <div class="section level3">
