@@ -237,15 +237,15 @@ dplyr::glimpse(sim)
 })
 #> Warning: `simulate_nfl()` was deprecated in nflseedR 2.1.0.
 #> ℹ Please use `nfl_simulations()` instead.
-#> ℹ 07:31:19 | Loading games data
+#> ℹ 07:35:26 | Loading games data
 #> ℹ Computation in multiple rounds can be accelerated with parallel processing.
 #> ℹ You should consider calling a `future::plan()`. Please see the function
 #>   documentation for further information.
 #> ℹ Will go on sequentially...
-#> ℹ 07:31:19 | Beginning simulation of 4 seasons in 2 rounds
-#> ℹ 07:31:24 | Combining simulation data
-#> ℹ 07:31:24 | Aggregating across simulations
-#> ℹ 07:31:24 | DONE!
+#> ℹ 07:35:26 | Beginning simulation of 4 seasons in 2 rounds
+#> ℹ 07:35:31 | Combining simulation data
+#> ℹ 07:35:31 | Aggregating across simulations
+#> ℹ 07:35:31 | DONE!
 #> List of 6
 #>  $ teams       :Classes ‘data.table’ and 'data.frame':   128 obs. of  18 variables:
 #>   ..$ sim        : num [1:128] 1 1 1 1 1 1 1 1 1 1 ...
@@ -266,7 +266,7 @@ dplyr::glimpse(sim)
 #>   ..$ seed       : num [1:128] NA 4 NA NA 7 NA 2 NA 3 NA ...
 #>   ..$ exit       : num [1:128] 17 18 17 17 18 17 20 17 19 17 ...
 #>   ..$ draft_order: num [1:128] 1 19 17 6 20 14 30 7 25 9 ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x558ca0a3f580> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x558248584580> 
 #>  $ games       :Classes ‘data.table’ and 'data.frame':   1076 obs. of  9 variables:
 #>   ..$ sim      : num [1:1076] 1 2 1 2 1 2 1 2 1 2 ...
 #>   ..$ game_type: chr [1:1076] "REG" "REG" "REG" "REG" ...
@@ -277,7 +277,7 @@ dplyr::glimpse(sim)
 #>   ..$ home_rest: num [1:1076] 7 7 7 7 7 7 7 7 7 7 ...
 #>   ..$ location : chr [1:1076] "Home" "Home" "Home" "Home" ...
 #>   ..$ result   : int [1:1076] 4 -25 24 -7 -22 19 -4 14 -12 -12 ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x558ca0a3f580> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x558248584580> 
 #>  $ overall     : tibble [32 × 11] (S3: tbl_df/tbl/data.frame)
 #>   ..$ conf    : chr [1:32] "AFC" "AFC" "AFC" "AFC" ...
 #>   ..$ division: chr [1:32] "AFC East" "AFC East" "AFC East" "AFC East" ...
@@ -321,8 +321,8 @@ dplyr::glimpse(sim)
 #>   ..$ print_summary   : logi FALSE
 #>   ..$ sim_include     : chr "DRAFT"
 #>   ..$ nflseedR_version:Classes 'package_version', 'numeric_version'  hidden list of 1
-#>   .. ..$ : int [1:3] 2 1 0
-#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-21 07:31:24"
+#>   .. ..$ : int [1:4] 2 1 0 9000
+#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-21 07:35:31"
 #>  - attr(*, "class")= chr "nflseedR_simulation"
 # }
 ```
