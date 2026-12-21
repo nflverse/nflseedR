@@ -2,7 +2,12 @@
 #'
 #' @description Uses the R package gt to create a pretty html table of NFL standings.
 #'
-#' @param standings A table of NFL standings. Usually computed by [`nfl_standings()`]
+#' @param standings A table of NFL standings. Usually computed by
+#'   [`nfl_standings()`] or [`nfl_clinching_status()`]. The columns
+#'   `games_left`, `playoffs_status`, `div_status` and `seed1_status` of the
+#'   latter are shown in this order after `sos`, with icons for the statuses:
+#'   a gray circle for alive, a green check for clinched and a red crossed
+#'   circle for eliminated.
 #' @param ... Currently unused. The function errors if objects are passed to
 #'   the dots, i.e. when unnamed arguments are provided.
 #' @param grp_by Group the output table by Division (`"div"`),
@@ -62,8 +67,19 @@ nfl_standings_prettify <- function(
 
   grp_by <- switch(grp_by, "div" = "division", "conf" = "conf", "league" = NULL)
 
+  status_cols <- intersect(
+    c("playoffs_status", "div_status", "seed1_status"),
+    colnames(standings)
+  )
+  # the last column of the block after sos gets a dashed border
+  sos_block <- intersect(
+    c("exit", "games_left", status_cols),
+    colnames(standings)
+  )
+
   # Reorder using data.table
-  standings <- data.table::setDT(standings)
+  # copy so that the caller's table keeps its class and row order
+  standings <- data.table::setDT(data.table::copy(standings))
   standings <- data.table::setorderv(
     standings,
     order_by,
@@ -90,7 +106,7 @@ nfl_standings_prettify <- function(
       # if exit doesn't exist, we need another column to move or gt error
       # That's why we "move" sos behind sos. It doesn't change anything but allows
       # exit to be missing
-      columns = gt::any_of(c("exit", "sos")),
+      columns = gt::any_of(c("exit", "sos", "games_left", status_cols)),
       after = "sos"
     ) |>
     gt::fmt_number(c(win_pct, div_pct, conf_pct, sov, sos), decimals = 3) |>
@@ -110,7 +126,11 @@ nfl_standings_prettify <- function(
       div_tie_broken_by ~ gt::html("Division Tie<br>broken by"),
       gt::any_of("conf_tie_broken_by") ~
         gt::html("Conference Tie<br>broken by"),
-      gt::any_of("draft_tie_broken_by") ~ gt::html("Draft Tie<br>broken by")
+      gt::any_of("draft_tie_broken_by") ~ gt::html("Draft Tie<br>broken by"),
+      gt::any_of("games_left") ~ gt::html("Games<br>left"),
+      gt::any_of("playoffs_status") ~ gt::html("Playoff<br>Berth"),
+      gt::any_of("div_status") ~ gt::html("Div<br>Title"),
+      gt::any_of("seed1_status") ~ gt::html("#1<br>Seed")
     ) |>
     gt::cols_label_with(
       fn = ~ gt_add_tooltext(.x, tooltext = translate_label(.x))
@@ -119,10 +139,28 @@ nfl_standings_prettify <- function(
       gt::any_of(c("true_wins", "losses", "ties")) ~ gt::px(30)
     ) |>
     gt::cols_align("right", columns = gt::any_of("exit")) |>
+    gt::cols_align(
+      "center",
+      columns = gt::any_of(c("games_left", status_cols))
+    ) |>
+    gt::tab_style(
+      style = gt::cell_text(align = "right"),
+      locations = gt::cells_column_labels(
+        columns = gt::any_of(c("games_left", status_cols))
+      )
+    ) |>
+    gt_style_status(standings, status_cols) |>
     gt::tab_style(
       style = gt::cell_borders(sides = "right", style = "dashed"),
       locations = gt::cells_body(
-        columns = gt::any_of(c("team", "games", "ties", "pd", "sos", "exit"))
+        columns = gt::any_of(c(
+          "team",
+          "games",
+          "ties",
+          "pd",
+          "sos",
+          utils::tail(sos_block, 1)
+        ))
       )
     ) |>
     gt::data_color(
@@ -179,6 +217,63 @@ nfl_standings_prettify <- function(
     )
 }
 
+# Icons for the alive, clinched and eliminated statuses of
+# nfl_clinching_status()
+gt_style_status <- function(tbl, standings, status_cols) {
+  for (col in status_cols) {
+    for (status in names(status_icons)) {
+      tbl <- gt::text_transform(
+        tbl,
+        locations = gt::cells_body(
+          columns = col,
+          rows = standings[[col]] == status
+        ),
+        # gt calls fn when rendering, after the loop: bind the icon now
+        fn = local({
+          icon <- status_icons[[status]]
+          function(x) icon
+        })
+      )
+    }
+  }
+  tbl
+}
+
+# An inline SVG icon on a 16 x 16 grid, drawn with strokes in `color`. The
+# title shows on hover and is read by screen readers.
+status_icon <- function(shapes, color, title) {
+  paste0(
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" ",
+    "role=\"img\" style=\"height:1.1em;width:1.1em;vertical-align:-0.15em;",
+    "overflow:visible;\" fill=\"none\" stroke=\"",
+    color,
+    "\" stroke-width=\"1.8\" stroke-linecap=\"round\" ",
+    "stroke-linejoin=\"round\"><title>",
+    title,
+    "</title>",
+    shapes,
+    "</svg>"
+  )
+}
+
+status_icons <- list(
+  alive = status_icon(
+    "<circle cx=\"8\" cy=\"8\" r=\"6.5\"/>",
+    color = "#999999",
+    title = "alive"
+  ),
+  clinched = status_icon(
+    "<path d=\"M2.5 8.5l3.5 3.5l7.5-8\"/>",
+    color = "#1B7837",
+    title = "clinched"
+  ),
+  eliminated = status_icon(
+    "<circle cx=\"8\" cy=\"8\" r=\"6.5\"/><path d=\"M5.5 5.5l5 5M10.5 5.5l-5 5\"/>",
+    color = "#C62828",
+    title = "eliminated"
+  )
+)
+
 gt_add_tooltext <- function(x, tooltext = "") {
   gt::html(paste0(
     "<div title=\"",
@@ -210,7 +305,11 @@ translate_label <- function(l) {
     "Draft<br>Rank" = "Draft Pick in following draft after application of draft tiebreakers. This s before any trades, forfeits, or other modifications to draft picks.",
     "Division Tie<br>broken by" = "Tiebreaker used to break a tie with number of teams included",
     "Conference Tie<br>broken by" = "Tiebreaker used to break a tie with number of teams included",
-    "Draft Tie<br>broken by" = "Tiebreaker used to break a tie with number of teams included"
+    "Draft Tie<br>broken by" = "Tiebreaker used to break a tie with number of teams included",
+    "Games<br>left" = "Regular Season Games still to be played",
+    "Div<br>Title" = "Division title status: clinched, alive, eliminated or undecided",
+    "Playoff<br>Berth" = "Playoff berth status: clinched, alive, eliminated or undecided",
+    "#1<br>Seed" = "No. 1 seed status: clinched, alive, eliminated or undecided"
   ) %||%
     l
 }

@@ -13,7 +13,12 @@ nfl_standings_prettify(
 )
 }
 \arguments{
-\item{standings}{A table of NFL standings. Usually computed by \code{\link[=nfl_standings]{nfl_standings()}}}
+\item{standings}{A table of NFL standings. Usually computed by
+\code{\link[=nfl_standings]{nfl_standings()}} or \code{\link[=nfl_clinching_status]{nfl_clinching_status()}}. The columns
+\code{games_left}, \code{playoffs_status}, \code{div_status} and \code{seed1_status} of the
+latter are shown in this order after \code{sos}, with icons for the statuses:
+a gray circle for alive, a green check for clinched and a red crossed
+circle for eliminated.}
 
 \item{...}{Currently unused. The function errors if objects are passed to
 the dots, i.e. when unnamed arguments are provided.}
