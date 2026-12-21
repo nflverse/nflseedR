@@ -16,6 +16,16 @@
   have 6 division games or teams have different numbers of games. This
   usually means the remaining games were removed instead of setting
   their `result` to `NA`. Cancelled games also trigger the warning.
+- [`nfl_standings_prettify()`](https://nflseedr.com/reference/nfl_standings_prettify.md)
+  no longer modifies its input: it reordered a data.table passed as
+  `standings` by reference and turned a data.frame into a data.table.
+- [`nfl_standings_prettify()`](https://nflseedr.com/reference/nfl_standings_prettify.md)
+  also formats the output of
+  [`nfl_clinching_status()`](https://nflseedr.com/reference/nfl_clinching_status.md):
+  it shows `games_left`, `playoffs_status`, `div_status` and
+  `seed1_status` after `sos`, with icons for the statuses: a gray circle
+  for alive, a green check for clinched and a red crossed circle for
+  eliminated.
 
 ## nflseedR 2.1.0
 

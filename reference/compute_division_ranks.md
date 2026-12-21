@@ -149,12 +149,12 @@ nflreadr::load_schedules() |>
   nflseedR::compute_division_ranks() |>
   purrr::pluck("standings")
 })
-#> ℹ 07:35:18 | Calculating team data
-#> ℹ 07:35:18 | Calculating head to head
-#> ℹ 07:35:18 | Calculating division rank #1
-#> ℹ 07:35:18 | Calculating division rank #2
-#> ℹ 07:35:18 | Calculating division rank #3
-#> ℹ 07:35:18 | Calculating division rank #4
+#> ℹ 08:07:55 | Calculating team data
+#> ℹ 08:07:55 | Calculating head to head
+#> ℹ 08:07:55 | Calculating division rank #1
+#> ℹ 08:07:55 | Calculating division rank #2
+#> ℹ 08:07:55 | Calculating division rank #3
+#> ℹ 08:07:55 | Calculating division rank #4
 #> # A tibble: 64 × 16
 #>      sim conf  division team  games  wins true_wins losses  ties win_pct div_pct
 #>    <int> <chr> <chr>    <chr> <int> <dbl>     <int>  <int> <int>   <dbl>   <dbl>

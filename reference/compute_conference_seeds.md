@@ -102,21 +102,21 @@ s <- nflreadr::load_schedules() |>
 })
 #> Warning: `compute_division_ranks()` was deprecated in nflseedR 2.1.0.
 #> ℹ Please use `nfl_standings()` instead.
-#> ℹ 07:35:17 | Calculating team data
-#> ℹ 07:35:17 | Calculating head to head
-#> ℹ 07:35:17 | Calculating division rank #1
-#> ℹ 07:35:17 | Calculating division rank #2
-#> ℹ 07:35:17 | Calculating division rank #3
-#> ℹ 07:35:17 | Calculating division rank #4
+#> ℹ 08:07:53 | Calculating team data
+#> ℹ 08:07:53 | Calculating head to head
+#> ℹ 08:07:53 | Calculating division rank #1
+#> ℹ 08:07:53 | Calculating division rank #2
+#> ℹ 08:07:54 | Calculating division rank #3
+#> ℹ 08:07:54 | Calculating division rank #4
 #> Warning: `compute_conference_seeds()` was deprecated in nflseedR 2.1.0.
 #> ℹ Please use `nfl_standings()` instead.
-#> ℹ 07:35:17 | Calculating seed #1
-#> ℹ 07:35:17 | Calculating seed #2
-#> ℹ 07:35:17 | Calculating seed #3
-#> ℹ 07:35:17 | Calculating seed #4
-#> ℹ 07:35:17 | Calculating seed #5
-#> ℹ 07:35:17 | Calculating seed #6
-#> ℹ 07:35:17 | Calculating seed #7
+#> ℹ 08:07:54 | Calculating seed #1
+#> ℹ 08:07:54 | Calculating seed #2
+#> ℹ 08:07:54 | Calculating seed #3
+#> ℹ 08:07:54 | Calculating seed #4
+#> ℹ 08:07:54 | Calculating seed #5
+#> ℹ 08:07:54 | Calculating seed #6
+#> ℹ 08:07:54 | Calculating seed #7
 #> # A tibble: 64 × 17
 #>      sim conf  division team  games  wins true_wins losses  ties win_pct div_pct
 #>    <int> <chr> <chr>    <chr> <int> <dbl>     <int>  <int> <int>   <dbl>   <dbl>

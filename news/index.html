@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nflseedR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,10 @@
 <code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code>, <code><a href="../reference/nfl_simulations.html">nfl_simulations()</a></code> and <code><a href="../reference/nfl_standings.html">nfl_standings()</a></code> give a clear error if <code>games</code> is the output of <code><a href="../reference/nfl_standings.html">nfl_standings()</a></code>. Before, <code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code> failed with “$ operator is invalid for atomic vectors”.</li>
 <li>
 <code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code> warns if a regular season looks incomplete, i.e. if a team doesn’t have 6 division games or teams have different numbers of games. This usually means the remaining games were removed instead of setting their <code>result</code> to <code>NA</code>. Cancelled games also trigger the warning.</li>
+<li>
+<code><a href="../reference/nfl_standings_prettify.html">nfl_standings_prettify()</a></code> no longer modifies its input: it reordered a data.table passed as <code>standings</code> by reference and turned a data.frame into a data.table.</li>
+<li>
+<code><a href="../reference/nfl_standings_prettify.html">nfl_standings_prettify()</a></code> also formats the output of <code><a href="../reference/nfl_clinching_status.html">nfl_clinching_status()</a></code>: it shows <code>games_left</code>, <code>playoffs_status</code>, <code>div_status</code> and <code>seed1_status</code> after <code>sos</code>, with icons for the statuses: a gray circle for alive, a green check for clinched and a red crossed circle for eliminated.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="nflseedr-210">nflseedR 2.1.0<a class="anchor" aria-label="anchor" href="#nflseedr-210"></a></h2><p class="text-muted">CRAN release: 2026-12-12</p>

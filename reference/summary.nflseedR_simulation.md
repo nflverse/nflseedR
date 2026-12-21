@@ -43,20 +43,20 @@ sim <- nflseedR::nfl_simulations(
   simulations = 20,
   chunks = 2
 )
-#> ℹ 07:35:34 | Start simulation of 20 seasons in 2 chunks with a chunk size of 10.
-#> ℹ 07:35:34 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 08:08:13 | Start simulation of 20 seasons in 2 chunks with a chunk size of 10.
+#> ℹ 08:08:13 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 07:35:34 | Compute standings
-#> ℹ 07:35:34 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 07:35:34 | Compute Draft Order
-#> ℹ 07:35:34 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 08:08:13 | Compute standings
+#> ℹ 08:08:13 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 08:08:13 | Compute Draft Order
+#> ℹ 08:08:13 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 07:35:34 | Compute standings
-#> ℹ 07:35:34 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 07:35:34 | Compute Draft Order
-#> ℹ 07:35:34 | Combine simulation data
-#> ℹ 07:35:34 | Aggregate across simulations
-#> ℹ 07:35:34 | DONE!
+#> ℹ 08:08:13 | Compute standings
+#> ℹ 08:08:13 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 08:08:13 | Compute Draft Order
+#> ℹ 08:08:13 | Combine simulation data
+#> ℹ 08:08:13 | Aggregate across simulations
+#> ℹ 08:08:13 | DONE!
 
 # Create Summary Tables
 tbl <- summary(sim)

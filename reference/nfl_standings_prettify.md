@@ -20,6 +20,12 @@ nfl_standings_prettify(
 
   A table of NFL standings. Usually computed by
   [`nfl_standings()`](https://nflseedr.com/reference/nfl_standings.md)
+  or
+  [`nfl_clinching_status()`](https://nflseedr.com/reference/nfl_clinching_status.md).
+  The columns `games_left`, `playoffs_status`, `div_status` and
+  `seed1_status` of the latter are shown in this order after `sos`, with
+  icons for the statuses: a gray circle for alive, a green check for
+  clinched and a red crossed circle for eliminated.
 
 - ...:
 
@@ -55,7 +61,7 @@ An object of class `gt_tbl`.
 # Calculate standings
 s <- nflreadr::load_schedules(2024) |>
   nflseedR::nfl_standings(ranks = "DRAFT")
-#> ℹ 07:35:25 | Compute standings
+#> ℹ 08:08:02 | Compute standings
 
 # Create table
 tbl1 <- nfl_standings_prettify(s, grp_by = "conf", order_by = "conf_rank")
