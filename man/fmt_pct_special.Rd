@@ -4,10 +4,15 @@
 \alias{fmt_pct_special}
 \title{Format Numerical Values to Special Percentage Strings}
 \usage{
-fmt_pct_special(x)
+fmt_pct_special(x, precision = NULL)
 }
 \arguments{
 \item{x}{A vector of numerical values}
+
+\item{precision}{\code{NULL} (the default) or a whole number >= 0: the number of
+decimal places to round \code{100 * x} to when deciding which values are "0\%" and
+"100\%". The rules above apply to all other values. \code{NULL} uses machine
+precision.}
 }
 \value{
 A character vector
@@ -33,5 +38,8 @@ x <- c(0, 0.004, 0.009, 0.011, 0.9, 0.98, 0.994,
        .995, .9989, .999, .9991, .99999999)
 fmt <- fmt_pct_special(x)
 data.frame(x = x, fmt = fmt)
+
+# Round values very close to 0 or 1 all the way
+fmt_pct_special(c(0.000001, 0.00001, 0.99999, 0.999999), precision = 3)
 \dontshow{\}) # examplesIf}
 }
