@@ -17,6 +17,10 @@
 #' Please see the below given section "Details" for further information.
 #'
 #' @inheritParams nfl_standings
+#' @param games A schedule for a single season, with one value of `season`
+#'   or `sim`. If both are present, each must be constant. Include `week`,
+#'   `game_type`, `home_team`, `away_team`, `home_rest`, `away_rest`, `location`
+#'   and `result` (home score minus away score, missing for games to simulate).
 #' @param compute_results Defaults to the nflseedR function `nflseedR_compute_results`.
 #' A function to compute results of games. Uses team, schedule, and week number
 #' as arguments. Please see [simulations_verify_fct] for further information.

@@ -19,23 +19,10 @@ nfl_simulations(
 )
 }
 \arguments{
-\item{games}{A data frame containing real or simulated game scores. Outside
-of simulations, this is simply the output of \link[nflreadr:load_schedules]{nflreadr::load_schedules}.
-The following variables are required as a minimum:
-\describe{
-\item{sim or season}{A season or simulation ID. Normally 1 - n simulated seasons.
-If both sim and season are included, a warning is triggered and work continues with sim.}
-\item{game_type}{One of 'REG', 'WC', 'DIV', 'CON', 'SB' indicating if a
-game was a regular season game or one of the playoff rounds.}
-\item{week}{The week of the corresponding NFL season.}
-\item{away_team}{Team abbreviation of the away team (please see
-\code{\link{divisions}} for valid team abbreviations).}
-\item{home_team}{Team abbreviation of the home team (please see
-\code{\link{divisions}} for valid team abbreviations).}
-\item{result}{Equals home score - away score.}
-}
-If tiebreakers beyond SOS are to be used, then the actual scores of the
-home (\code{home_score}) and away (\code{away_score}) teams must also be available.}
+\item{games}{A schedule for a single season, with one value of \code{season}
+or \code{sim}. If both are present, each must be constant. Include \code{week},
+\code{game_type}, \code{home_team}, \code{away_team}, \code{home_rest}, \code{away_rest}, \code{location}
+and \code{result} (home score minus away score, missing for games to simulate).}
 
 \item{compute_results}{Defaults to the nflseedR function \code{nflseedR_compute_results}.
 A function to compute results of games. Uses team, schedule, and week number

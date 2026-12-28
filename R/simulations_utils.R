@@ -146,28 +146,16 @@ sims_validate_games <- function(games, call = rlang::caller_env()){
       all of the following variables: {.val {required_vars}}!"
     )
   }
+  for (id in intersect(c("sim", "season"), games_names)) {
+    if (data.table::uniqueN(games[[id]]) > 1L) {
+      cli::cli_abort("Only one value of {.val {id}} is allowed in {.arg games}.", call = call)
+    }
+  }
   games <- games[, required_vars, with = FALSE]
   games[, old_week := week]
   # Make week a factor so we can filter postseason weeks correctly
   games[, week := fifelse(game_type == "REG", as.character(week), game_type)]
   games[, week := factor(week, levels = unique(week))]
-
-  # Error on too many seasons -----------------------------------------------
-  unique_seasons <- if (uses_sim){
-    data.table::uniqueN(games[["sim"]])
-  } else if (uses_season){
-    data.table::uniqueN(games[["season"]])
-  } else {
-    1L
-  }
-  if (length(unique_seasons) > 1){
-    cli::cli_abort(
-      "The identifiers {.val sim} or {.val season} in your  \\
-      {.arg games} argument consist of the following unique values: \\
-      {.val {unique_seasons}}. {.code nfl_simulations} can only handle one \\
-      unique value."
-    )
-  }
 
   games
 }
