@@ -118,6 +118,10 @@ test_that("simulations results with pre-SOV tiebreakers are stable", {
   )
   standings <- data.table::as.data.table(sim$standings)
 
+  div <- sim$games[sim$games$game_type == "DIV", ]
+  expect_all_equal(div$home_rest, 14L)
+  expect_all_equal(div$away_rest, 7L)
+
   ranks <- standings[, list(
     div_rank = sum(div_rank),
     conf_rank = sum(conf_rank, na.rm = TRUE)
