@@ -130,6 +130,33 @@ test_that("simulations results with pre-SOV tiebreakers are stable", {
   expect_snapshot_value(sim$overall, style = "json2", variant = "sims")
 })
 
+test_that("rest days of the divisional round follow byes_per_conf", {
+  if (!is_sequential()) future::plan(future::sequential)
+  games <- data.table::as.data.table(nflseedR::sims_games_example)
+  games <- games[game_type == "REG"][week >= 10L, result := NA_integer_]
+  div_games <- function(byes, seeds) {
+    sim <- nflseedR::nfl_simulations(
+      games = games,
+      simulations = 2,
+      chunks = 1,
+      playoff_seeds = seeds,
+      byes_per_conf = byes,
+      verbosity = "NONE"
+    )
+    sim$games[sim$games$game_type == "DIV", ]
+  }
+
+  no_byes <- div_games(byes = 0, seeds = 8)
+  expect_equal(nrow(no_byes), 8L)
+  expect_all_equal(no_byes$home_rest, 7L)
+  expect_all_equal(no_byes$away_rest, 7L)
+
+  only_byes <- div_games(byes = 4, seeds = 4)
+  expect_equal(nrow(only_byes), 8L)
+  expect_all_equal(only_byes$home_rest, 14L)
+  expect_all_equal(only_byes$away_rest, 14L)
+})
+
 test_that("team_wins matches over and under probabilities of simulated wins", {
   if (!is_sequential()) future::plan(future::sequential)
   games <- data.table::as.data.table(nflseedR::sims_games_example)
