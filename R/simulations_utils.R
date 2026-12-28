@@ -147,8 +147,12 @@ sims_validate_games <- function(games, call = rlang::caller_env()){
     )
   }
   for (id in intersect(c("sim", "season"), games_names)) {
-    if (data.table::uniqueN(games[[id]]) > 1L) {
-      cli::cli_abort("Only one value of {.val {id}} is allowed in {.arg games}.", call = call)
+    values <- sort(unique(games[[id]]), na.last = TRUE)
+    if (length(values) > 1L) {
+      cli::cli_abort(
+        "{.arg games} must contain a single {id}, not {.val {values}}.",
+        call = call
+      )
     }
   }
   games <- games[, required_vars, with = FALSE]

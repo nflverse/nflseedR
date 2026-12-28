@@ -19,10 +19,24 @@ nfl_simulations(
 )
 }
 \arguments{
-\item{games}{A schedule for a single season, with one value of \code{season}
-or \code{sim}. If both are present, each must be constant. Include \code{week},
-\code{game_type}, \code{home_team}, \code{away_team}, \code{home_rest}, \code{away_rest}, \code{location}
-and \code{result} (home score minus away score, missing for games to simulate).}
+\item{games}{A data frame containing the schedule of a single season, i.e. a
+subset of the output of \link[nflreadr:load_schedules]{nflreadr::load_schedules}.
+The following variables are required as a minimum:
+\describe{
+\item{sim or season}{A season or simulation ID. Supply \code{sim}, \code{season},
+or both. Each supplied column must contain a single unique value.}
+\item{game_type}{One of 'REG', 'WC', 'DIV', 'CON', 'SB' indicating if a
+game was a regular season game or one of the playoff rounds.}
+\item{week}{The week of the corresponding NFL season.}
+\item{away_team}{Team abbreviation of the away team (please see
+\code{\link{divisions}} for valid team abbreviations).}
+\item{home_team}{Team abbreviation of the home team (please see
+\code{\link{divisions}} for valid team abbreviations).}
+\item{away_rest}{Days of rest of the away team.}
+\item{home_rest}{Days of rest of the home team.}
+\item{location}{Either 'Home' or 'Neutral'.}
+\item{result}{Equals home score - away score. \code{NA} for games to simulate.}
+}}
 
 \item{compute_results}{Defaults to the nflseedR function \code{nflseedR_compute_results}.
 A function to compute results of games. Uses team, schedule, and week number

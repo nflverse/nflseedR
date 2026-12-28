@@ -4,7 +4,7 @@
       sims_validate_games(g)
     Condition
       Error:
-      ! Only one value of "season" is allowed in `games`.
+      ! `games` must contain a single season, not 2021 and 2022.
 
 ---
 
@@ -12,7 +12,7 @@
       sims_validate_games(g)
     Condition
       Error:
-      ! Only one value of "season" is allowed in `games`.
+      ! `games` must contain a single season, not 2021 and 2022.
 
 ---
 
@@ -20,5 +20,5 @@
       sims_validate_games(g)
     Condition
       Error:
-      ! Only one value of "sim" is allowed in `games`.
+      ! `games` must contain a single sim, not 1 and 2.
 
