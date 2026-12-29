@@ -17,6 +17,11 @@
   usually means the remaining games were removed instead of setting
   their `result` to `NA`. Cancelled games also trigger the warning.
 - [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
+  now gives all teams with a bye 14 days of rest in the divisional
+  round, according to `byes_per_conf`. Before, only the top seed got 14
+  days, even without byes (`byes_per_conf = 0`), where it now gets 7.
+  ([\#86](https://github.com/nflverse/nflseedR/issues/86))
+- [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
   and
   [`simulations_verify_fct()`](https://nflseedr.com/reference/simulations_verify_fct.md)
   now reject schedules with more than one `season` or `sim` value.

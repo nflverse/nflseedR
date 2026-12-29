@@ -114,7 +114,7 @@ games <- nflreadr::load_schedules(2025)
 
 # Second compute standings
 standings <- nflseedR::nfl_standings(games, ranks = "DIV")
-#> ℹ 10:33:25 | Compute standings
+#> ℹ 10:38:52 | Compute standings
 
 # Finally compute matchups
 matchups <- nflseedR::nfl_regular_season(standings)

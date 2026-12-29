@@ -312,20 +312,20 @@ sim <- nflseedR::nfl_simulations(
 #>   documentation for further information.
 #> ℹ Will go on sequentially...
 #> This message is displayed once every 8 hours.
-#> ℹ 10:33:26 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
-#> ℹ 10:33:26 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 10:38:52 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
+#> ℹ 10:38:52 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 10:33:26 | Compute standings
-#> ℹ 10:33:26 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 10:33:26 | Compute Draft Order
-#> ℹ 10:33:26 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 10:38:52 | Compute standings
+#> ℹ 10:38:52 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 10:38:53 | Compute Draft Order
+#> ℹ 10:38:53 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 10:33:26 | Compute standings
-#> ℹ 10:33:26 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 10:33:26 | Compute Draft Order
-#> ℹ 10:33:26 | Combine simulation data
-#> ℹ 10:33:26 | Aggregate across simulations
-#> ℹ 10:33:26 | DONE!
+#> ℹ 10:38:53 | Compute standings
+#> ℹ 10:38:53 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 10:38:53 | Compute Draft Order
+#> ℹ 10:38:53 | Combine simulation data
+#> ℹ 10:38:53 | Aggregate across simulations
+#> ℹ 10:38:53 | DONE!
 
 # Overview output
 str(sim, max.level = 3)
@@ -404,8 +404,8 @@ str(sim, max.level = 3)
 #>   ..$ return_games    : logi TRUE
 #>   ..$ verbosity       : chr "MIN"
 #>   ..$ nflseedR_version:Classes 'package_version', 'numeric_version'  hidden list of 1
-#>   .. ..$ : int [1:4] 2 1 0 9002
-#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-29 10:33:26"
+#>   .. ..$ : int [1:4] 2 1 0 9003
+#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-29 10:38:53"
 #>  - attr(*, "class")= chr "nflseedR_simulation"
 # }
 ```
