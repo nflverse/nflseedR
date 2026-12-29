@@ -131,13 +131,17 @@ standings_add_draft_ranks <- function(
   reg <- encoded$type == 0L
   vars <- c("sim", "type", "away", "home", "result")
   encoded[vars] <- lapply(encoded[vars], \(x) x[reg])
+  # Playoff teams without exit (see sims_warn_missing_exit()) pick last. The
+  # engine doesn't know missing values and would give them the first picks
+  exit <- standings$exit
+  exit[is.na(exit)] <- max(sims_exit_translate_to("INT"))
   out <- draft_ranks_cpp(
     encoded,
     row_sim = match(standings$sim, sims),
     row_team = chmatch(standings$team, standings_league()$team) - 1L,
     div_rank = as.integer(standings$div_rank),
     conf_rank = as.integer(standings$conf_rank),
-    exit = as.integer(standings$exit),
+    exit = as.integer(exit),
     depth = standings_depth(tiebreaker_depth)
   )
   standings[, `:=`(

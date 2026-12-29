@@ -2,7 +2,7 @@ test_that("simulations works", {
   if (!is_sequential()) future::plan(future::sequential)
   set.seed(5, "L'Ecuyer-CMRG")
   sim <- nflseedR::nfl_simulations(
-    games = nflseedR::sims_games_example,
+    games = reg_games_example(),
     simulations = 4,
     chunks = 1,
     sim_include = "DRAFT",
@@ -36,7 +36,7 @@ test_that("simulations can skip games and game_summary", {
   run <- function(return_games) {
     set.seed(5, "L'Ecuyer-CMRG")
     nflseedR::nfl_simulations(
-      games = nflseedR::sims_games_example,
+      games = reg_games_example(),
       simulations = 4,
       chunks = 2,
       return_games = return_games,
@@ -184,7 +184,7 @@ test_that("team_wins matches over and under probabilities of simulated wins", {
 
 test_that("simulations split sims over chunks and keep the input", {
   if (!is_sequential()) future::plan(future::sequential)
-  games <- data.table::as.data.table(nflseedR::sims_games_example)
+  games <- reg_games_example()
   input <- data.table::copy(games)
   set.seed(10, "L'Ecuyer-CMRG")
   sim <- suppressMessages(nflseedR::nfl_simulations(
@@ -200,7 +200,7 @@ test_that("simulations split sims over chunks and keep the input", {
   )
   expect_identical(
     as.list(table(sim$games$sim)),
-    as.list(table(rep(1:6, each = nrow(games))))
+    as.list(table(rep(1:6, each = nrow(games) + 13L)))
   )
   expect_equal(games, input, ignore_attr = TRUE)
 })
@@ -241,7 +241,7 @@ test_that("simulations work with custom compute_results functions", {
   # Home teams always win by 3
   set.seed(12, "L'Ecuyer-CMRG")
   sim <- suppressMessages(nflseedR::nfl_simulations(
-    games = nflseedR::sims_games_example,
+    games = reg_games_example(),
     compute_results = function(teams, games, week_num, ...) {
       games[week == week_num & is.na(result), result := 3L]
       list(teams = teams, games = games)
@@ -251,9 +251,11 @@ test_that("simulations work with custom compute_results functions", {
     verbosity = "NONE"
   ))
   games <- data.table::as.data.table(sim$games)
-  simulated <- is.na(nflseedR::sims_games_example$result)
+  open <- reg_games_example()[is.na(result)]
+  simulated <- games[open, on = c("week", "away_team", "home_team")]
 
-  expect_all_equal(games$result[rep(simulated, 4)], 3L)
+  expect_all_equal(simulated$result, 3L)
+  expect_all_equal(games[game_type != "REG", result], 3L)
   expect_identical(sum(sim$standings$exit == "SB_WIN"), 4L)
 })
 
@@ -262,7 +264,7 @@ test_that("simulations with cpp_compute_results() match the default", {
   run <- function(fun) {
     set.seed(5, "L'Ecuyer-CMRG")
     nflseedR::nfl_simulations(
-      games = nflseedR::sims_games_example,
+      games = reg_games_example(),
       compute_results = fun,
       simulations = 6,
       chunks = 2,
@@ -291,4 +293,60 @@ test_that("simulations check teams and playoff seeds before simulating", {
     ),
     error = TRUE
   )
+})
+
+test_that("simulations check the playoff format", {
+  games <- reg_games_example()
+  run <- function(...) {
+    nfl_simulations(games, simulations = 2, chunks = 1, verbosity = "NONE", ...)
+  }
+  expect_snapshot(run(byes_per_conf = 2), error = TRUE)
+  expect_snapshot(run(playoff_seeds = 3, byes_per_conf = 5), error = TRUE)
+  expect_no_error(run(byes_per_conf = 2, sim_include = "REG"))
+})
+
+test_that("simulations fill playoff rounds with some known matchups", {
+  if (!is_sequential()) future::plan(future::sequential)
+  season <- finished_season_example()
+  open_wc <- season[game_type == "WC"][.N]
+  open_teams <- c(open_wc$away_team, open_wc$home_team)
+  wc_open <- season[game_type %in% c("REG", "WC")]
+  wc_open[
+    game_type == "WC" & home_team == open_wc$home_team,
+    result := NA_integer_
+  ]
+  known <- season[
+    game_type == "DIV" &
+      !away_team %in% open_teams &
+      !home_team %in% open_teams
+  ][, result := NA_integer_]
+  expect_in(nrow(known), 1:3)
+
+  run <- function(games) {
+    set.seed(13, "L'Ecuyer-CMRG")
+    nfl_simulations(games, simulations = 10, chunks = 1, verbosity = "NONE")
+  }
+  some_known <- run(rbind(wc_open, known))
+  expect_equal(some_known$standings, run(wc_open)$standings)
+  expect_equal(sum(some_known$overall$won_sb), 1)
+})
+
+test_that("simulations warn if playoff games don't fit the playoff teams", {
+  if (!is_sequential()) future::plan(future::sequential)
+  set.seed(14, "L'Ecuyer-CMRG")
+  expect_snapshot(
+    sim <- suppressMessages(nfl_simulations(
+      nflseedR::sims_games_example,
+      simulations = 10,
+      chunks = 1,
+      verbosity = "NONE"
+    ))
+  )
+  standings <- data.table::as.data.table(sim$standings)
+  no_exit <- standings[is.na(exit)]
+  expect_gt(nrow(no_exit), 0L)
+  expect_all_true(no_exit$conf_rank <= 7L)
+  expect_all_true(no_exit$draft_rank > 18L)
+  expect_lte(max(standings[, sum(exit %in% "SB_WIN"), by = "sim"]$V1), 1L)
+  expect_false(anyNA(sim$overall))
 })

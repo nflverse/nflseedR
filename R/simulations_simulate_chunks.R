@@ -237,16 +237,26 @@ simulate_chunk <- function(chunk,
       standings[
         is.na(exit) & standings_key %in% round_losers,
         exit := sims_exit_translate_to("INT")[week_num]]
-
-      if (week_num == "SB"){
-        # Only SB winners remain with no exit value. Set it here
-        standings[is.na(exit), exit := sims_exit_translate_to("INT")["SB_WIN"]]
-      }
     }
 
     # Remove helper variables
     sim_games[, c("home_round_id", "away_round_id", "conf") := NULL]
 
+  }
+
+  # The winner of the SB is the only playoff team that didn't lose a game. We
+  # look at the game instead of the remaining teams. If the matchups don't fit
+  # the seeds, there are more remaining teams. They keep a missing exit value
+  # and nfl_simulations() warns about them.
+  if (sim_include > 0L) {
+    sb_winners <- sim_games[
+      week == "SB" & !is.na(result),
+      sims_team_key(sim, fifelse(result < 0, away_team, home_team))
+    ]
+    standings[
+      is.na(exit) & standings_key %in% sb_winners,
+      exit := sims_exit_translate_to("INT")["SB_WIN"]
+    ]
   }
 
   # Simulation is done at this point. We get rid of the temporarily created

@@ -164,14 +164,134 @@ sims_validate_games <- function(games, call = rlang::caller_env()){
   games
 }
 
-sims_compute_playoff_dummy <- function(num_byes){
-
-  n_playoff_games <- c(
+# Number of games in each playoff round
+sims_playoff_round_sizes <- function(num_byes) {
+  c(
     "WC" = 2^3 - num_byes * 2L,
     "DIV" = 2^2,
     "CON" = 2^1,
     "SB" = 2^0
   )
+}
+
+# Four teams per conference play in the divisional round: the teams with a bye
+# and the winners of the wild card games. This leaves one number of seeds for
+# each number of byes.
+sims_check_playoff_format <- function(
+  playoff_seeds,
+  byes_per_conf,
+  call = rlang::caller_env()
+) {
+  if (byes_per_conf %in% 0:4 && playoff_seeds + byes_per_conf == 8) {
+    return(invisible(NULL))
+  }
+  cli::cli_abort(
+    c(
+      "Can't build a playoff bracket with {.code playoff_seeds = {playoff_seeds}} \\
+      and {.code byes_per_conf = {byes_per_conf}}.",
+      "i" = "{.arg byes_per_conf} must be in range 0 - 4 and both arguments \\
+      must add up to 8.",
+      "i" = "Use 7 seeds and 1 bye since 2020, and 6 seeds and 2 byes for the \\
+      seasons 1990 to 2019."
+    ),
+    call = call
+  )
+}
+
+# Compare the playoff rounds in `games` with the playoff format. Returns `games`
+# without the rounds that nfl_simulations() has to fill: a round without results
+# can list only some matchups if games of the previous round are still open.
+sims_check_playoff_rounds <- function(
+  games,
+  byes_per_conf,
+  verbosity = 1L,
+  call = rlang::caller_env()
+) {
+  sizes <- sims_playoff_round_sizes(byes_per_conf)
+  playoffs <- games[game_type %chin% names(sizes)]
+  count <- function(x) {
+    vapply(names(sizes), \(round) sum(x == round), integer(1))
+  }
+  listed <- count(playoffs$game_type)
+  # Matchups with missing teams are placeholders
+  known <- count(
+    playoffs[!is.na(away_team) & !is.na(home_team), game_type]
+  )
+  played <- count(playoffs[!is.na(result), game_type])
+
+  wrong <- names(sizes)[known > sizes | (played > 0L & known < sizes)]
+  if (length(wrong) > 0L) {
+    details <- sprintf(
+      "%s: %d instead of %d",
+      wrong,
+      known[wrong],
+      as.integer(sizes[wrong])
+    )
+    cli::cli_abort(
+      c(
+        "The number of playoff games in {.arg games} doesn't match \\
+        {.code byes_per_conf = {byes_per_conf}}.",
+        rlang::set_names(details, "x"),
+        "i" = "Use {.code playoff_seeds = 6} and {.code byes_per_conf = 2} for \\
+        the seasons 1990 to 2019."
+      ),
+      call = call
+    )
+  }
+
+  complete <- known == sizes
+  gaps <- names(sizes)[!complete & rev(cumsum(rev(complete & sizes > 0))) > 0]
+  if (length(gaps) > 0L) {
+    cli::cli_abort(
+      c(
+        "{.arg games} lists a playoff round but not all games of the rounds \\
+        before it.",
+        "x" = "Missing or incomplete: {.val {gaps}}."
+      ),
+      call = call
+    )
+  }
+
+  refill <- names(sizes)[listed > 0L & !complete]
+  if (length(refill) > 0L) {
+    if (verbosity > 0L) {
+      cli::cli_inform(c(
+        "i" = "{.arg games} doesn't list all matchups of {.val {refill}}.",
+        "i" = "Will fill the whole round based on seeds and results."
+      ))
+    }
+    games <- games[!game_type %chin% refill]
+  }
+  games
+}
+
+# Every playoff team has an exit value after the Super Bowl if the bracket fits
+# the seeds
+sims_warn_missing_exit <- function(
+  standings,
+  simulations,
+  call = rlang::caller_env()
+) {
+  n_sims <- length(unique(standings$sim[is.na(standings$exit)]))
+  if (n_sims > 0L) {
+    cli::cli_warn(
+      c(
+        "The playoff games don't fit the playoff teams in {n_sims} of \\
+        {simulations} simulation{?s}.",
+        "x" = "Some playoff teams have no {.val exit} and the probabilities to \\
+        win the conference or the Super Bowl are wrong.",
+        "i" = "Remove playoff games from {.arg games} if games before them are \\
+        still to be simulated."
+      ),
+      call = call
+    )
+  }
+  invisible(NULL)
+}
+
+sims_compute_playoff_dummy <- function(num_byes){
+
+  n_playoff_games <- sims_playoff_round_sizes(num_byes)
 
   game_type <- c(
     rep("WC", n_playoff_games[["WC"]]),

@@ -121,3 +121,21 @@ clinching_status_weekly_build <- function() {
   data.table::setorderv(out, c("season", "team", "week"))
   out[]
 }
+
+# Regular season of the example games. Some results are missing.
+reg_games_example <- function() {
+  games <- data.table::as.data.table(nflseedR::sims_games_example)
+  games[game_type == "REG"]
+}
+
+# Example season with one simulated result for every game, incl. playoffs
+finished_season_example <- function() {
+  set.seed(15, "L'Ecuyer-CMRG")
+  sim <- nfl_simulations(
+    reg_games_example(),
+    simulations = 1,
+    chunks = 1,
+    verbosity = "NONE"
+  )
+  data.table::as.data.table(sim$games)
+}
