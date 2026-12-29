@@ -199,8 +199,10 @@ simulate_chunk <- function(chunk,
 
           # adjust rest of bye week teams
           if (week_num == "DIV") {
-            bye_rows <- week_rows[game_number == 1L & !is.na(game_conf)]
-            sim_games[bye_rows, home_rest := 14L]
+            home_bye <- game_number <= byes_per_conf
+            away_bye <- 2L * n_games + 1L - game_number <= byes_per_conf
+            sim_games[week_rows[home_bye], home_rest := 14L]
+            sim_games[week_rows[away_bye], away_rest := 14L]
           }
 
         } else {
