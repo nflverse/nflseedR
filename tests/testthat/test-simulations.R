@@ -236,6 +236,31 @@ test_that("simulations keep given playoff results", {
   expect_identical(standings[exit == "SB_WIN", .N], 20L)
 })
 
+test_that("simulations let the home team win given tied playoff games", {
+  if (!is_sequential()) future::plan(future::sequential)
+  season <- finished_season_example()
+  season[game_type == "SB", result := NA_integer_]
+  home_wins <- season[game_type != "REG" & result > 0, which = TRUE]
+  expect_gt(length(home_wins), 0L)
+  tied <- data.table::copy(season)[home_wins, result := 0L]
+
+  run <- function(games) {
+    sim <- nfl_simulations(
+      games,
+      compute_results = function(teams, games, week_num, ...) {
+        games[week == week_num & is.na(result), result := 3L]
+        list(teams = teams, games = games)
+      },
+      simulations = 1,
+      chunks = 1,
+      verbosity = "NONE"
+    )
+    sim$standings$exit
+  }
+  expect_equal(run(tied), run(season))
+  expect_identical(sum(run(tied) == "SB_WIN"), 1L)
+})
+
 test_that("simulations work with custom compute_results functions", {
   if (!is_sequential()) future::plan(future::sequential)
   # Home teams always win by 3

@@ -103,7 +103,7 @@ simulate_chunk <- function(chunk,
 
   if (nrow(po_results) > 0){
     # identify losers and look up the playoff round they lost
-    po_losers <- po_results[, sims_team_key(sim, fifelse(result > 0, away_team, home_team))]
+    po_losers <- po_results[, sims_team_key(sim, fifelse(result < 0, home_team, away_team))]
     lost_in <- po_results$game_type[match(standings_key, po_losers)]
     no_exit <- is.na(standings$exit)
     standings[no_exit, exit := sims_exit_translate_to("INT")[lost_in[no_exit]]]
