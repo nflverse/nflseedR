@@ -17,6 +17,15 @@
   usually means the remaining games were removed instead of setting
   their `result` to `NA`. Cancelled games also trigger the warning.
 - [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
+  no longer reports more than one Super Bowl winner per simulation if
+  the playoff games don’t fit the playoff teams. It errors if
+  `playoff_seeds` and `byes_per_conf` don’t add up to 8 or if a playoff
+  round in `games` has the wrong number of games, e.g. for seasons
+  before 2020 with the default 7 seeds. It fills the whole round if
+  `games` lists only some of its matchups, and warns if given playoff
+  matchups don’t fit simulated regular season results.
+  ([\#84](https://github.com/nflverse/nflseedR/issues/84))
+- [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
   now gives all teams with a bye 14 days of rest in the divisional
   round, according to `byes_per_conf`. Before, only the top seed got 14
   days, even without byes (`byes_per_conf = 0`), where it now gets 7.

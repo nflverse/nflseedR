@@ -84,22 +84,22 @@ sims <- nflseedR::nfl_simulations(
   simulations = 4,
   chunks = 2
 )
-#> ℹ 10:39:52 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
-#> ℹ 10:39:52 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 11:50:27 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
+#> ℹ 11:50:27 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 10:39:52 | Compute standings
-#> ℹ 10:39:52 | CHUNK #1: Start simulation of post season weeks "WC", "DIV",
+#> ℹ 11:50:27 | Compute standings
+#> ℹ 11:50:27 | CHUNK #1: Start simulation of post season weeks "WC", "DIV",
 #> "CON", and "SB"
-#> ℹ 10:39:52 | Compute Draft Order
-#> ℹ 10:39:52 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 11:50:27 | Compute Draft Order
+#> ℹ 11:50:27 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 10:39:52 | Compute standings
-#> ℹ 10:39:52 | CHUNK #2: Start simulation of post season weeks "WC", "DIV",
+#> ℹ 11:50:27 | Compute standings
+#> ℹ 11:50:27 | CHUNK #2: Start simulation of post season weeks "WC", "DIV",
 #> "CON", and "SB"
-#> ℹ 10:39:52 | Compute Draft Order
-#> ℹ 10:39:52 | Combine simulation data
-#> ℹ 10:39:52 | Aggregate across simulations
-#> ℹ 10:39:52 | DONE!
+#> ℹ 11:50:27 | Compute Draft Order
+#> ℹ 11:50:27 | Combine simulation data
+#> ℹ 11:50:27 | Aggregate across simulations
+#> ℹ 11:50:27 | DONE!
 ```
 
 Before we take a closer look at the contents of a simulation, we will
@@ -241,8 +241,8 @@ sims <- nflseedR::nfl_simulations(
   chunks = 20,
   verbosity = "NONE"
 )
-#> ℹ 10:39:53 | Start simulation of 50 000 seasons in 20 chunks with a chunk size of 2 500.
-#> ℹ 10:40:06 | DONE!
+#> ℹ 11:50:27 | Start simulation of 50 000 seasons in 20 chunks with a chunk size of 2 500.
+#> ℹ 11:50:40 | DONE!
 ```
 
 Please pay attention to how we pass the team ratings to the simulation.
@@ -494,9 +494,9 @@ sims2 <- nflseedR::nfl_simulations(
 #> ℹ To maximize performance, `nfl_simulations()` does not control the output of
 #>   your function during the simulation. Please use `simulations_verify_fct()` in
 #>   advance to ensure that you do not get any unexpected results or errors.
-#> ℹ 10:40:08 | Start simulation of 500 seasons in 1 chunk with a chunk size of 500.
+#> ℹ 11:50:42 | Start simulation of 500 seasons in 1 chunk with a chunk size of 500.
 #> 
-#> ℹ 10:40:09 | DONE!
+#> ℹ 11:50:42 | DONE!
 #> 
 #> This message is displayed once every 8 hours.
 
@@ -597,8 +597,8 @@ sims3 <- nflseedR::nfl_simulations(
   worst = "GB",
   verbosity = "NONE"
 )
-#> ℹ 10:40:09 | Start simulation of 500 seasons in 1 chunk with a chunk size of 500.
-#> ℹ 10:40:10 | DONE!
+#> ℹ 11:50:43 | Start simulation of 500 seasons in 1 chunk with a chunk size of 500.
+#> ℹ 11:50:44 | DONE!
 sims3$overall |> 
   dplyr::arrange(-wins) |> 
   gt::gt_preview(top_n = 5, bottom_n = 5)
