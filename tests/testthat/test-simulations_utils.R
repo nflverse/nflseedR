@@ -223,3 +223,14 @@ test_that("sims_encode_strings() and sims_decode_strings() round trip", {
   sims_decode_strings(combined, cols)
   expect_identical(combined, rbind(input, input[rev(seq_len(.N))]))
 })
+
+test_that("simulations reject mixed input identifiers", {
+  g <- data.table::as.data.table(nflseedR::sims_games_example)
+  g[1, season := 2021L]
+  expect_snapshot(sims_validate_games(g), error = TRUE)
+  g[, sim := 1L]
+  expect_snapshot(sims_validate_games(g), error = TRUE)
+  g[, season := NULL]
+  g[1, sim := 2L]
+  expect_snapshot(sims_validate_games(g), error = TRUE)
+})
