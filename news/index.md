@@ -16,6 +16,11 @@
   have 6 division games or teams have different numbers of games. This
   usually means the remaining games were removed instead of setting
   their `result` to `NA`. Cancelled games also trigger the warning.
+- [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
+  and
+  [`simulations_verify_fct()`](https://nflseedr.com/reference/simulations_verify_fct.md)
+  now reject schedules with more than one `season` or `sim` value.
+  ([\#85](https://github.com/nflverse/nflseedR/issues/85))
 - [`nfl_standings_prettify()`](https://nflseedr.com/reference/nfl_standings_prettify.md)
   no longer modifies its input: it reordered a data.table passed as
   `standings` by reference and turned a data.frame into a data.table.

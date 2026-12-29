@@ -39,16 +39,15 @@ nfl_simulations(
 
 - games:
 
-  A data frame containing real or simulated game scores. Outside of
-  simulations, this is simply the output of
+  A data frame containing the schedule of a single season, i.e. a subset
+  of the output of
   [nflreadr::load_schedules](https://nflreadr.nflverse.com/reference/load_schedules.html).
   The following variables are required as a minimum:
 
   sim or season
 
-  :   A season or simulation ID. Normally 1 - n simulated seasons. If
-      both sim and season are included, a warning is triggered and work
-      continues with sim.
+  :   A season or simulation ID. Supply `sim`, `season`, or both. Each
+      supplied column must contain a single unique value.
 
   game_type
 
@@ -71,13 +70,21 @@ nfl_simulations(
       [`divisions`](https://nflseedr.com/reference/divisions.md) for
       valid team abbreviations).
 
+  away_rest
+
+  :   Days of rest of the away team.
+
+  home_rest
+
+  :   Days of rest of the home team.
+
+  location
+
+  :   Either 'Home' or 'Neutral'.
+
   result
 
-  :   Equals home score - away score.
-
-  If tiebreakers beyond SOS are to be used, then the actual scores of
-  the home (`home_score`) and away (`away_score`) teams must also be
-  available.
+  :   Equals home score - away score. `NA` for games to simulate.
 
 - compute_results:
 
@@ -305,20 +312,20 @@ sim <- nflseedR::nfl_simulations(
 #>   documentation for further information.
 #> ℹ Will go on sequentially...
 #> This message is displayed once every 8 hours.
-#> ℹ 08:07:59 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
-#> ℹ 08:07:59 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 10:33:26 | Start simulation of 4 seasons in 2 chunks with a chunk size of 2.
+#> ℹ 10:33:26 | CHUNK #1: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 08:07:59 | Compute standings
-#> ℹ 08:07:59 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 08:07:59 | Compute Draft Order
-#> ℹ 08:07:59 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
+#> ℹ 10:33:26 | Compute standings
+#> ℹ 10:33:26 | CHUNK #1: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 10:33:26 | Compute Draft Order
+#> ℹ 10:33:26 | CHUNK #2: Start simulation of regular season weeks "1", "2", "3",
 #> …, "17", and "18"
-#> ℹ 08:07:59 | Compute standings
-#> ℹ 08:07:59 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
-#> ℹ 08:07:59 | Compute Draft Order
-#> ℹ 08:07:59 | Combine simulation data
-#> ℹ 08:07:59 | Aggregate across simulations
-#> ℹ 08:07:59 | DONE!
+#> ℹ 10:33:26 | Compute standings
+#> ℹ 10:33:26 | CHUNK #2: Start simulation of post season weeks "WC" and "SB"
+#> ℹ 10:33:26 | Compute Draft Order
+#> ℹ 10:33:26 | Combine simulation data
+#> ℹ 10:33:26 | Aggregate across simulations
+#> ℹ 10:33:26 | DONE!
 
 # Overview output
 str(sim, max.level = 3)
@@ -397,8 +404,8 @@ str(sim, max.level = 3)
 #>   ..$ return_games    : logi TRUE
 #>   ..$ verbosity       : chr "MIN"
 #>   ..$ nflseedR_version:Classes 'package_version', 'numeric_version'  hidden list of 1
-#>   .. ..$ : int [1:4] 2 1 0 9001
-#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-21 08:07:59"
+#>   .. ..$ : int [1:4] 2 1 0 9002
+#>   ..$ finished_at     : POSIXct[1:1], format: "2026-12-29 10:33:26"
 #>  - attr(*, "class")= chr "nflseedR_simulation"
 # }
 ```
