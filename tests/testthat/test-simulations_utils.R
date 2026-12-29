@@ -234,3 +234,28 @@ test_that("simulations reject mixed input identifiers", {
   g[1, sim := 2L]
   expect_snapshot(sims_validate_games(g), error = TRUE)
 })
+
+test_that("sims_check_playoff_rounds() compares rounds with the format", {
+  games <- data.table::as.data.table(nflseedR::sims_games_example)
+  check <- function(games, byes = 1L) sims_check_playoff_rounds(games, byes)
+
+  expect_identical(check(games), games)
+  expect_identical(check(games[game_type == "REG"]), games[game_type == "REG"])
+
+  # 6 WC games instead of 4
+  expect_snapshot(check(games, byes = 2L), error = TRUE)
+  # A played WC game is missing
+  incomplete <- games[-games[, .I[game_type == "WC"][1]]]
+  expect_snapshot(check(incomplete), error = TRUE)
+  expect_snapshot(check(games[game_type != "DIV"]), error = TRUE)
+
+  # Known matchups and placeholders of an open round
+  open <- games[game_type %in% c("REG", "WC", "DIV")]
+  open[game_type == "DIV", result := NA]
+  first_div <- open[, .I[game_type == "DIV"][1]]
+  expected <- open[game_type != "DIV"]
+  expect_snapshot(out <- check(open[-first_div]))
+  expect_equal(out, expected, ignore_attr = TRUE)
+  open[first_div, away_team := NA]
+  expect_equal(suppressMessages(check(open)), expected, ignore_attr = TRUE)
+})

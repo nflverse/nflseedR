@@ -36,7 +36,11 @@ game was a regular season game or one of the playoff rounds.}
 \item{home_rest}{Days of rest of the home team.}
 \item{location}{Either 'Home' or 'Neutral'.}
 \item{result}{Equals home score - away score. \code{NA} for games to simulate.}
-}}
+}
+Playoff games are optional. Rounds that are missing, or that list only some of
+their matchups and no results, are filled by the simulation. Remove all
+playoff games if regular season games are still to be simulated, because
+their matchups usually don't fit the simulated standings.}
 
 \item{compute_results}{Defaults to the nflseedR function \code{nflseedR_compute_results}.
 A function to compute results of games. Uses team, schedule, and week number
@@ -62,7 +66,10 @@ hardware. Too many chunks can be just as slow as too few. It is therefore
 up to the user to determine the optimum number themselves.}
 
 \item{byes_per_conf}{The number of teams with a playoff bye week per conference.
-This number influences the number of wildcard games that are simulated.}
+This number influences the number of wildcard games that are simulated.
+Unless \code{sim_include = "REG"}, \code{playoff_seeds} and \code{byes_per_conf} must add
+up to 8, because each conference has four teams in the divisional round. Use
+\code{playoff_seeds = 6} and \code{byes_per_conf = 2} for the seasons 1990 to 2019.}
 
 \item{tiebreaker_depth}{One of \code{"SOS"}, \code{"PRE-SOV"}, \code{"POINTS"} or \code{"RANDOM"}.
 Controls which tiebreakers are to be applied. The implemented tiebreakers
@@ -175,7 +182,7 @@ progress updates globally (for the current session) with
 or by piping the function call into \code{\link[progressr:with_progress]{progressr::with_progress()}}:
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{nflseedR::nfl_simulations(
-  games = nflseedR::sims_games_example,
+  games = subset(nflseedR::sims_games_example, game_type == "REG"),
   simulations = 4,
   chunks = 2
 ) |>
@@ -225,8 +232,9 @@ library(nflseedR)
 # Parallel processing can be activated via the following line
 # future::plan("multisession")
 
+# Simulate the remaining regular season games and the playoffs
 sim <- nflseedR::nfl_simulations(
-  games = nflseedR::sims_games_example,
+  games = subset(nflseedR::sims_games_example, game_type == "REG"),
   simulations = 4,
   chunks = 2
 )

@@ -15,9 +15,10 @@
 #' # internal parallelization requires a L'Ecuyer-CMRG random number generator
 #' set.seed(19980310, kind = "L'Ecuyer-CMRG")
 #'
-#' # Simulate the example season 20 times in 2 chunks
+#' # Simulate the remaining regular season games and the playoffs of the example
+#' # season 20 times in 2 chunks
 #' sim <- nflseedR::nfl_simulations(
-#'   games = nflseedR::sims_games_example,
+#'   games = subset(nflseedR::sims_games_example, game_type == "REG"),
 #'   simulations = 20,
 #'   chunks = 2
 #' )

@@ -35,6 +35,10 @@
 #'  \item{location}{Either 'Home' or 'Neutral'.}
 #'  \item{result}{Equals home score - away score. `NA` for games to simulate.}
 #' }
+#' Playoff games are optional. Rounds that are missing, or that list only some of
+#' their matchups and no results, are filled by the simulation. Remove all
+#' playoff games if regular season games are still to be simulated, because
+#' their matchups usually don't fit the simulated standings.
 #' @param compute_results Defaults to the nflseedR function `nflseedR_compute_results`.
 #' A function to compute results of games. Uses team, schedule, and week number
 #' as arguments. Please see [simulations_verify_fct] for further information.
@@ -49,6 +53,9 @@
 #'   up to the user to determine the optimum number themselves.
 #' @param byes_per_conf The number of teams with a playoff bye week per conference.
 #'   This number influences the number of wildcard games that are simulated.
+#'   Unless `sim_include = "REG"`, `playoff_seeds` and `byes_per_conf` must add
+#'   up to 8, because each conference has four teams in the divisional round. Use
+#'   `playoff_seeds = 6` and `byes_per_conf = 2` for the seasons 1990 to 2019.
 #' @param sim_include One of `"REG"`, `"POST"`, `"DRAFT"` (the default).
 #'   Simulation will behave as follows:
 #'   - `"REG"`: Simulate the regular season and compute standings, division ranks, and playoff seeds
@@ -99,7 +106,7 @@
 #' or by piping the function call into [progressr::with_progress()]:
 #' ```
 #' nflseedR::nfl_simulations(
-#'   games = nflseedR::sims_games_example,
+#'   games = subset(nflseedR::sims_games_example, game_type == "REG"),
 #'   simulations = 4,
 #'   chunks = 2
 #' ) |>
@@ -152,8 +159,9 @@
 #' # Parallel processing can be activated via the following line
 #' # future::plan("multisession")
 #'
+#' # Simulate the remaining regular season games and the playoffs
 #' sim <- nflseedR::nfl_simulations(
-#'   games = nflseedR::sims_games_example,
+#'   games = subset(nflseedR::sims_games_example, game_type == "REG"),
 #'   simulations = 4,
 #'   chunks = 2
 #' )
@@ -247,6 +255,8 @@ nfl_simulations <- function(games,
   # PREPARE SIMULATIONS -----------------------------------------------------
   # User asked for playoff simulation. Append missing playoff weeks to games
   if (sim_include > 0L){
+    sims_check_playoff_format(playoff_seeds, byes_per_conf)
+    games <- sims_check_playoff_rounds(games, byes_per_conf, verbosity)
     playoff_dummy <- sims_compute_playoff_dummy(num_byes = byes_per_conf)
     # If games already list some or all playoff weeks, we gotta remove them
     # from the dummy
@@ -349,6 +359,7 @@ nfl_simulations <- function(games,
     sims_decode_strings(all_games, all[[1]][["encoded"]][["games"]])
   }
   rm(all)
+  if (sim_include > 0L) sims_warn_missing_exit(all_standings, simulations)
 
   if (verbosity > 0L) report("Aggregate across simulations")
   # we need the exit number of the sb winner to compute sb and conf percentages
@@ -361,8 +372,8 @@ nfl_simulations <- function(games,
     playoff = mean(!is.na(conf_rank) & conf_rank <= playoff_seeds),
     div1 = mean(div_rank == 1L),
     seed1 = mean(!is.na(conf_rank) & conf_rank == 1L),
-    won_conf = if (sim_include > 0L) mean(exit >= (sb_exit - 1L)) else NA_real_,
-    won_sb = if (sim_include > 0L) mean(exit == sb_exit) else NA_real_,
+    won_conf = if (sim_include > 0L) mean(!is.na(exit) & exit >= (sb_exit - 1L)) else NA_real_,
+    won_sb = if (sim_include > 0L) mean(!is.na(exit) & exit == sb_exit) else NA_real_,
     draft1 = if (sim_include > 1L) mean(draft_rank == 1L) else NA_real_,
     draft5 = if (sim_include > 1L) mean(draft_rank <= 5L) else NA_real_
   ), keyby = c("conf", "division", "team")]
