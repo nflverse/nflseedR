@@ -11,8 +11,9 @@ fmt_pct_special(x, precision = NULL)
 
 \item{precision}{\code{NULL} (the default) or a whole number >= 0: the number of
 decimal places to round \code{100 * x} to when deciding which values are "0\%" and
-"100\%". The rules above apply to all other values. \code{NULL} uses machine
-precision.}
+"100\%". It doesn't set the number of decimals shown for other values, the
+rules above apply to them. \code{NULL} treats values within about 1.5e-8 of 0 or 1
+as "0\%" and "100\%".}
 }
 \value{
 A character vector
