@@ -1,5 +1,6 @@
 # nflseedR (development version)
 
+* `fmt_pct_special()` gained the argument `precision`, the number of decimal places of the percentage that decides which values are "0%" and "100%". (#42, @aidanvyas)
 * `nfl_clinching_status()`, `nfl_simulations()` and `nfl_standings()` give a clear error if `games` is the output of `nfl_standings()`. Before, `nfl_clinching_status()` failed with "$ operator is invalid for atomic vectors".
 * `nfl_clinching_status()` warns if a regular season looks incomplete, i.e. if a team doesn't have 6 division games or teams have different numbers of games. This usually means the remaining games were removed instead of setting their `result` to `NA`. Cancelled games also trigger the warning.
 * `nfl_simulations()` no longer reports more than one Super Bowl winner per simulation if the playoff games don't fit the playoff teams. It errors if `playoff_seeds` and `byes_per_conf` don't add up to 8 or if a playoff round in `games` has the wrong number of games, e.g. for seasons before 2020 with the default 7 seeds. It fills the whole round if `games` lists only some of its matchups, and warns if given playoff matchups don't fit simulated regular season results. (#84)
