@@ -12,14 +12,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/nflverse/nflseedR/blob/master/DESCRIPTION)
 
-Carl S, Sharpe L (2026). *nflseedR: Functions to Efficiently Simulate
+Carl S, Sharpe L (2027). *nflseedR: Functions to Efficiently Simulate
 and Evaluate NFL Seasons*. R package version 2.1.0.9003,
 <https://nflseedr.com>.
 
     @Manual{,
       title = {nflseedR: Functions to Efficiently Simulate and Evaluate NFL Seasons},
       author = {Sebastian Carl and Lee Sharpe},
-      year = {2026},
+      year = {2027},
       note = {R package version 2.1.0.9003},
       url = {https://nflseedr.com},
     }

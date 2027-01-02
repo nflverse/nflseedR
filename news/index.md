@@ -2,6 +2,11 @@
 
 ## nflseedR (development version)
 
+- [`fmt_pct_special()`](https://nflseedr.com/reference/fmt_pct_special.md)
+  gained the argument `precision`, the number of decimal places of the
+  percentage that decides which values are “0%” and “100%”.
+  ([\#42](https://github.com/nflverse/nflseedR/issues/42),
+  [@aidanvyas](https://github.com/aidanvyas))
 - [`nfl_clinching_status()`](https://nflseedr.com/reference/nfl_clinching_status.md),
   [`nfl_simulations()`](https://nflseedr.com/reference/nfl_simulations.md)
   and

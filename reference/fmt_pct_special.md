@@ -21,7 +21,7 @@ are:
 ## Usage
 
 ``` r
-fmt_pct_special(x)
+fmt_pct_special(x, precision = NULL)
 ```
 
 ## Arguments
@@ -29,6 +29,14 @@ fmt_pct_special(x)
 - x:
 
   A vector of numerical values
+
+- precision:
+
+  `NULL` (the default) or a whole number \>= 0: the number of decimal
+  places to round `100 * x` to when deciding which values are "0%" and
+  "100%". It doesn't set the number of decimals shown for other values,
+  the rules above apply to them. `NULL` treats values within about
+  1.5e-8 of 0 or 1 as "0%" and "100%".
 
 ## Value
 
@@ -54,4 +62,8 @@ data.frame(x = x, fmt = fmt)
 #> 10 0.9990  99.9%
 #> 11 0.9991 >99.9%
 #> 12 1.0000   100%
+
+# Round values very close to 0 or 1 all the way
+fmt_pct_special(c(0.000001, 0.00001, 0.99999, 0.999999), precision = 3)
+#> [1] "0%"     "<1%"    ">99.9%" "100%"  
 ```
